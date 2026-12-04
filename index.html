@@ -7,7 +7,7 @@
      <link rel="preconnect" href="https://rsms.me/">
      <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
     <!-- Font information (end) -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 {% include meta.html %}
@@ -111,11 +111,44 @@
             .graphic-dark { display: none; }
         }
 
+        @media (max-width: 600px) {
+            .photo-light, .photo-dark {
+                width: 150px;
+                height: 150px;
+            }
+        }        
+
         a,
         a:link,
         a:hover,
         a:visited {
             color: #ffffff;
+        }
+
+        .spaces-label-style {
+            background-color: rgba(120, 86, 255, 0.75);
+            margin-top: 15px;
+            padding:14px;
+            font-size:15px;
+            font-weight:500;
+            line-height:1.4;
+            letter-spacing:0em;
+            border-radius: 7px;
+        }
+        
+        .spaces-label-main {
+            color: rgb(255, 255, 255);
+            line-height: 1.4;
+            margin: 0;
+            letter-spacing: -0.01em;
+            font-size: 15px;
+        }
+
+        .spaces-label-data {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 12px;
+            margin: 5px 0 0;
+            letter-spacing: 0.02em;
         }
 
         .apple-beta-timelines-note-style {
@@ -149,23 +182,121 @@
         }
         
         .body-text-main {
-            line-height:1.5;
+            line-height: 25px;
             margin: 15px 0px 5px 0px;
         }
 
         .body-text {
-            line-height:1.5;
-            margin: 5px 0px 10px 0px;
+            line-height: 25px;
+            margin: 7.5px 0px 5px 0px;
         }
 
         img {
             border-radius: 7px;
         }
 
+        hr {
+            border:0;
+            border-radius:25px;
+            height:2px;
+            width:100%;
+        }
+
+        .project-selector {
+            margin-top:5px;
+            margin-bottom:7.5px;
+            font-size:18px;
+            font-weight:500;
+        }
+        
+        .project-card {
+            width:100%;
+            max-width:500px;
+            container-type:inline-size;
+            padding:15px;
+            margin-bottom:15px;
+            border-radius:12px;
+            background-position:center;
+            background-size:cover;
+            background-repeat:no-repeat;
+            box-shadow:0 16px 32px rgba(0,0,0,0.25);
+            color:#ffffff;
+        }
+
+        .project-card.project-apple {
+            background-image:url('https://beta.derekyt.dev/assets/apple-beta-timelines-button-dark.png');
+        }
+        
+        @media (prefers-color-scheme: light) {
+            .project-card.project-apple {
+                background-image:url('https://beta.derekyt.dev/assets/apple-beta-timelines-button-light.png');
+            }
+        }
+        
+        .project-picker {
+            position:relative;
+        }
+
+        .project-selector select option {
+            background-color:#ffffff;
+            color:#000000;
+        }
+
+        .project-details {
+            margin-top:0;
+        }
+
+        .project-details p {
+            margin-top:0;
+        }
+
+        .project-description {
+            margin-bottom: 7.5px;
+            font-size:16px;
+            font-weight:400;
+            line-height:24px;
+        }
+
+        .project-links {
+            font-size:16px;
+            font-weight:400;
+            margin-bottom: 10px;
+        }
+
+        .project-links-legacy {
+            font-size: 12px;
+            font-weight: 300;
+            margin: 0 0 5px 0;
+            color: rgba(255,255,255,0.3);
+        }
+
+        .project-card a:link,
+        .project-card a:visited {
+            color:inherit;
+            opacity:1;
+        }
+
+        .project-card a:hover {
+            opacity:0.75;
+        }
+
+        .project-details p:last-child {
+            margin-bottom:0;
+        }
+
+        @media (max-width:600px) {
+            .project-card {
+                padding:15px;
+                border-radius:10px;
+                width: calc(100% - 30px)
+            }
+        }                
+
         h2.featured {
             font-weight:500;
+            letter-spacing:-0.02em;
             font-size:28px;
-            margin:10px 0px 17.5px 0px;
+            margin:12.5px 0px 12.5px 0px;
         }
 
         .graphic-light,
@@ -283,10 +414,17 @@
     </style>
 </head>
 </style>
-<body>
+<body class="page-framed page-framed-wallpaper">
+    <div id="page-scroll">
     <header>
     {% include site-header.html %}
     </header>
+    <a class="link-underline" href="https://derekyt.dev/example">
+    <div class="spaces-label-style" hidden>
+        <p class="spaces-label-main">Live on Twitter (X) Spaces: Talking WWDC26! Come listen!</p>
+        <p class="spaces-label-data" data-utc="2026-06-08T23:00Z">June 8, 2026 at 23:00 UTC</p>
+    </div>
+    </a>
     <div hidden class="apple-beta-timelines-note-style">Apple beta timelines version 2.0 is here. <a href="https://derekyt.dev/projects/apple-beta-timelines">Click here</a> to get a look.</div>
     <p class="welcome-font">Welcome!</p>
     <img class="photo-light" src="assets/20260827-profilepic-light.jpg" width="225px" height="225px">
@@ -294,14 +432,29 @@
     <p class="body-text-main">Hi! I'm Derek. Student, learning dev, and enthusiast for tech, (modern) cars, and weather.</p>
     <p class="body-text">I make the Apple beta timelines, Android beta timelines, and compatibility charts projects. You can find links to those on the <a href="/projects">Projects</a> page.</p>
     <h2 class="featured">Featured project</h2>
-    <div class="project-frame">
-        <img class="graphic-light" src="https://derekyt.dev/assets/graphics/apple-beta-timelines/light.png">
-        <img class="graphic-dark" src="https://derekyt.dev/assets/graphics/apple-beta-timelines/dark.png">
-        <div>
-            <p class="featured-project-head">Apple beta timelines</p>
-            <p class="featured-project-description">An extensive library of release dates for builds of Apple platforms.</p>
-            <p class="featured-project-description"><a href="https://derekyt.dev/projects/apple-beta-timelines">Explore version 2.0</a> <span style="font-weight:700;">&middot;</span> <a href="https://derekyt.dev/releases/apple-beta-timelines">Release notes</a> </p>
+    <section class="project-selector" aria-label="Project details">
+        <div class="project-card project-apple">
+            <div class="project-picker">
+            <div id="project-details" class="project-details">
+                <section data-project="apple">
+                    <p class="project-selector">Apple beta timelines</p>
+                    <p class="project-description">An extensive library of release dates for builds of Apple platforms.</p>
+                    <p class="project-links"><a class="custom-underline" href="https://derekyt.dev/projects/apple-beta-timelines">Project link</a> <span style="font-weight:700;">&middot;</span> <a href="/releases/apple-beta-timelines/">Release notes</a></p>
+                    <p class="project-links-legacy">Legacy version: <a href="https://drive.google.com/drive/folders/1Vw2k4fz856dKxGk3J6SnUQwa-9xgCM7D?usp=sharing" target="_blank" rel="noopener">click here</a></p>
+                </section>
+            </div>
         </div>
+    </section>    
+    {% include site-footer.html %}    
     </div>
-{% include site-footer.html %}
+<script>
+    document.querySelectorAll('[data-utc]').forEach(el => {
+    const date = new Date(el.dataset.utc);
+    el.textContent = "Started on " + date.toLocaleString(undefined, {
+        year: 'numeric', month: 'long', day: 'numeric',
+        hour: 'numeric', minute: '2-digit',
+        timeZoneName: 'short'
+    });
+});
+</script>
 </body>
