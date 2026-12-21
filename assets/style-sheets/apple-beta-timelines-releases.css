@@ -34,7 +34,6 @@ nav {
 
 @media (prefers-color-scheme: light) {
     body {
-        background-color: #0a1015;
         color: #ffffff;
     }
 
@@ -54,7 +53,6 @@ nav {
 
 @media (prefers-color-scheme: dark) {
     body {
-        background-color: #0a1015;
         color: #ffffff;
     }
 

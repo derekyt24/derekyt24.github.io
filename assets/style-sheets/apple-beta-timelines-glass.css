@@ -36,7 +36,6 @@ body {
     @media (max-width:600px) and (prefers-color-scheme: light) {
         body {
             background-image:var(--glass-wallpaper-light-mobile);
-            background-color:#0a1015;
             padding-left:15px;
             padding-right:15px;
             color: #ffffff;
@@ -65,7 +64,6 @@ body {
     @media (min-width:601px) and (prefers-color-scheme: light) {
         body {
             background-image:var(--glass-wallpaper-light-desktop);
-            background-color:#0a1015;
             color: #ffffff;
         }
         nav {
@@ -92,7 +90,6 @@ body {
     @media (max-width:600px) and (prefers-color-scheme: dark) {
         body {
             background-image:var(--glass-wallpaper-dark-mobile);
-            background-color:#0a1015;
             padding-left:15px;
             padding-right:15px;
             color: #ffffff;
@@ -121,7 +118,6 @@ body {
     @media (min-width:601px) and (prefers-color-scheme: dark) {
         body {
             background-image:var(--glass-wallpaper-dark-desktop);
-            background-color:#0a1015;
             color: #ffffff;
         }
         nav {
