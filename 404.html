@@ -2,7 +2,7 @@
 ---
 <head>
     <title>Not found &#8211; DerekYT</title>
-    <link rel="icon" type="image/png" href="/assets/20260831-favicon.png">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
@@ -25,7 +25,6 @@
 
         @media (max-width:600px) and (prefers-color-scheme: light) {
             body {
-                background-color:#ffffff;
                 color: #0a1015;
             }
 
@@ -38,21 +37,18 @@
 
         @media (prefers-color-scheme: light) {
             body {
-                background-color:#ffffff;
                 color: #0a1015;
             }
         }
 
         @media (max-width:600px) and (prefers-color-scheme: dark) {
             body {
-                background-color:#0a1015;
                 color: #ffffff;
             }
         }
 
         @media (prefers-color-scheme: dark) {
             body {
-                background-color:#0a1015;
                 color: #ffffff;
             }
         }
@@ -141,7 +137,8 @@
     </style>
 </head>
 </style>
-<body>
+<body class="page-framed page-framed-wallpaper">
+    <div id="page-scroll">
     <header>
     {% include site-header.html %}
 <div class="heading-div-height">
@@ -151,4 +148,5 @@
     </div>
     </header>
 {% include site-footer.html %}
+    </div>
 </body>

@@ -1,10 +1,24 @@
-/* Shared page-entry transition. Pages with a custom background can set
-   --page-transition-background on their body rule to fade it in as well. */
+:root {
+    color-scheme: light dark;
+}
+
 body {
     position: relative;
     isolation: isolate;
     opacity: 0;
-    transition: opacity 200ms ease-in-out;
+    background-color: light-dark(#e1f2ff, #0a1015);
+}
+
+@media (prefers-color-scheme: light) {
+    body {
+        background-color: #ebf7ff;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #0a1015;
+    }
 }
 
 body::after {
@@ -18,26 +32,82 @@ body::after {
     background-size: var(--page-transition-background-size, cover);
     background-repeat: var(--page-transition-background-repeat, no-repeat);
     background-attachment: var(--page-transition-background-attachment, fixed);
-    opacity: 0;
-    transform: scale(1.02);
-    transition: opacity 350ms ease-out, transform 350ms ease-out;
+    opacity: 1;
+    transition: opacity 200ms ease-out, transform 200ms ease-out;
     pointer-events: none;
 }
 
 body.page-ready {
     opacity: 1;
+    animation: page-transition-enter 200ms ease-out;
 }
 
-body.page-ready::after {
-    opacity: 1;
-    transform: scale(1);
+@keyframes page-transition-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* iOS 26 Safari paints the framed wallpaper on its own fixed layer. Fade that
+   layer and the frame's content independently instead of fading the body. */
+@media (max-width: 600px) {
+    html.ios26-safari body.page-framed-wallpaper {
+        opacity: 1;
+    }
+
+    html.ios26-safari body.page-framed-wallpaper.page-ready {
+        animation: none;
+    }
+
+    html.ios26-safari body.page-framed-wallpaper #page-scroll {
+        opacity: 1;
+    }
+
+    html.ios26-safari body.page-framed-wallpaper #page-scroll > * {
+        visibility: hidden;
+    }
+
+    html.ios26-safari body.page-framed-wallpaper.page-ready #page-scroll::before {
+        opacity: 1;
+        animation: page-frame-wallpaper-enter 200ms ease-out;
+    }
+
+    html.ios26-safari body.page-framed-wallpaper.page-ready #page-scroll > * {
+        visibility: visible;
+        animation: page-content-enter 200ms ease-out;
+    }
+
+    html.ios26-safari body.page-framed-wallpaper.page-leaving #page-scroll::before {
+        animation: none;
+        opacity: 0;
+        transition: opacity 200ms ease-out;
+    }
+
+    html.ios26-safari body.page-framed-wallpaper.page-leaving #page-scroll::after {
+        opacity: 0;
+        transition: opacity 200ms ease-out;
+    }
+
+    html.ios26-safari body.page-framed-wallpaper.page-leaving #page-scroll > * {
+        animation: none;
+        opacity: 0;
+        transition: opacity 200ms ease-in-out;
+    }
+}
+
+@keyframes page-frame-wallpaper-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes page-content-enter {
+    from { opacity: 0; }
 }
 
 /* Fade the current page out before same-site link navigation. */
 body.page-leaving {
     opacity: 1;
+    animation: none;
     background-image: none !important;
-    background-color: #0a1015 !important;
 }
 
 body.page-leaving > * {
@@ -52,7 +122,7 @@ body.page-leaving::after {
 
 body.page-leaving::before {
     opacity: 0;
-    transition: opacity 350ms ease-out;
+    transition: opacity 200ms ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -60,6 +130,25 @@ body.page-leaving::before {
     body::after {
         opacity: 1;
         transform: none;
+        transition: none;
+    }
+
+    body.page-ready {
+        animation: none;
+    }
+
+    html.ios26-safari body.page-framed-wallpaper #page-scroll::before,
+    html.ios26-safari body.page-framed-wallpaper #page-scroll > * {
+        animation: none;
+        transition: none;
+    }
+
+    html.ios26-safari body.page-framed-wallpaper #page-scroll::before {
+        opacity: 1;
+    }
+
+    html.ios26-safari body.page-framed-wallpaper #page-scroll::after {
+        opacity: 1;
         transition: none;
     }
 }

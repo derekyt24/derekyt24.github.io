@@ -2,7 +2,7 @@
 ---
 <head>
     <title>Introducing derekyt.dev version 1.1 &#8211; DerekYT</title>
-    <link rel="icon" type="image/png" href="/assets/20260831-favicon.png">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
 <!-- Font information (start) -->
 <link rel="preconnect" href="https://rsms.me/">
 <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
@@ -14,7 +14,6 @@
         body {
             background-attachment: fixed;
             background-size:cover;
-            background-color:#0a1015;
             color:#ffffff;
             font-family:"Inter", sans-serif;
             text-align:left;
@@ -58,17 +57,7 @@
             justify-content:space-between;
         }
 
-        @media (min-width: 601px) {
-            body {
-                background-image: url('https://derekyt.dev/assets/bg-images/releases-derekyt-dev-background.png');
-            }
-        }
-
         @media (max-width:600px) {
-            body {
-                background-image: url('https://derekyt.dev/assets/bg-images/releases-derekyt-dev-background-mobile.png');
-            }
-
             .welcome-font {
                 font-size:28px;
             }
@@ -130,7 +119,7 @@
             line-height:1.5;
         }
 
-        .last-ntry-text {
+        .last-entry-text {
             font-size:16px;
             letter-spacing:-0.01em;
             margin:20px 0px 10px 0px;
@@ -204,10 +193,11 @@
         }
     </style>
 </head>
-<body>
+<body class="page-framed page-framed-wallpaper">
+    <div id="page-scroll">
     <header>
     {% include site-header.html %}
-<div>
+        <div>
             <p class="nav-path"><a href="https://derekyt.dev">Home</a> &#8250; Introducing derekyt.dev version 1.1</p>
         </div>
     </header>
@@ -251,4 +241,5 @@
     });
 });
 </script>
+    </div>
 </body>

@@ -1,0 +1,248 @@
+---
+---
+<head>
+    <title>Site updates: Dec 21, 2026 &#8211; DerekYT</title>
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+<!-- Font information (start) -->
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<!-- Font information (end) -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <style>
+        body {
+            --page-frame-background-image: url('https://derekyt.dev/assets/blog/02.png');
+            background-attachment: fixed;
+            background-size:cover;
+            color:#ffffff;
+            font-family:"Inter", sans-serif;
+            text-align:left;
+            max-width:750px;
+            margin:0 auto;
+            padding:25px 20px 25px 20px;
+            display:flex;
+            flex-direction:column;
+            min-height:100vh;
+        }
+
+        b {
+            font-weight:550;
+        }
+
+        :root {
+            font-family: Inter, sans-serif;
+            font-feature-settings: 'liga' 1, 'calt' 1;
+        }
+        @supports (font-variation-settings: normal) {
+            :root { font-family: InterVariable, sans-serif; }
+        }
+
+        @font-face {
+            font-family: "SF Pro";
+            src: url("https://derekyt.dev/assets/fonts/SF-Pro.woff2") format("woff2");
+            font-weight: 1 1000;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: "SF Pro";
+            src: url("https://derekyt.dev/assets/fonts/SF-Pro-Italic.woff2") format("woff2");
+            font-weight: 1 1000;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        nav {
+            display: flex;
+            justify-content:space-between;
+        }
+
+        @media (max-width:600px) {
+            .welcome-font {
+                font-size:28px;
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            gap:15px;
+        }
+
+        .nav-links a {
+            opacity:0.5;
+            text-decoration:none;
+        }
+
+        .nav-links a:link {
+            opacity:0.5;
+        }
+
+        .nav-links a:hover {
+            opacity:0.75;
+        }
+
+        .nav-links a:visited {
+            opacity:0.5;
+        }
+        
+        .nav-brand {
+            font-weight:500;
+            margin-right:15px;
+        }
+        
+        .nav-path {
+            margin: 15px 0px 0px 0px;
+            opacity: 0.75;
+            font-size:12px;
+
+        }
+
+        .welcome-font {
+            margin-top:15px;
+            margin-bottom:10px;
+            font-size:36px;
+            font-weight:500;
+            letter-spacing:-0.01em;
+            line-height:1.3;
+        }
+
+        @media (max-width: 600px) {
+        .welcome-font {
+            font-size:32px;
+        }
+        }
+
+        .entry-text {
+            font-size:16px;
+            letter-spacing:-0.01em;
+            margin:10px 0px 10px 0px;
+            line-height:1.5;
+        }
+
+        .last-entry-text {
+            font-size:16px;
+            letter-spacing:-0.01em;
+            margin:20px 0px 10px 0px;
+            line-height:1.5;
+        }
+
+        .entry-heading {
+            display:block;
+            font-size:28px;
+            font-weight:500;
+            letter-spacing:-0.01em;
+            margin:15px 0px 7.5px 0px;
+            line-height:1.5;
+        }
+
+        a.entry-heading:link,
+        a.entry-heading:visited {
+            color:inherit;
+            opacity:1;
+            text-decoration:none;
+        }
+
+        a.entry-heading:hover {
+            opacity:0.75;
+        }
+
+        .entry-subheading {
+            display:block;
+            font-size:21px;
+            font-weight:500;
+            letter-spacing:-0.01em;
+            margin:17.5px 0px 7.5px 0px;
+            line-height:1.5;  
+        }
+
+        .entry-subheading-main {
+            display:block;
+            font-size:21px;
+            font-weight:500;
+            letter-spacing:-0.01em;
+            margin:10px 0px 7.5px 0px;
+            line-height:1.5;  
+        }
+
+        .post-metadata {
+            font-size:14px;
+            opacity:0.67;
+            letter-spacing:0.01em;
+        }
+
+        @media (max-width: 600px) {
+            .entry-heading {
+                line-height: 1.3;
+            }
+
+            .post-metadata {
+                font-size: 12px;
+            }
+        }
+
+        a:link {
+            color:inherit;
+            opacity:0.83;
+        }
+
+        a:hover {
+            color:inherit;
+            opacity:0.67;
+        }
+
+        a:visited {
+            color:inherit;
+            opacity:0.5;
+        }
+
+        footer {
+            font-size:10px;
+            letter-spacing:0.01em;
+            opacity:0.5;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body class="page-framed page-framed-wallpaper">
+    <div id="page-scroll">
+    <header>
+    {% include site-header.html %}
+        <div>
+            <p class="nav-path"><a href="/">Home</a> &#8250; <a href="/blog">Blog</a> &#8250; Site updates: Dec 21, 2026</p>
+        </div>
+    </header>
+    <div>
+        <p class="welcome-font">Site updates: Dec 21, 2026</p>
+        <p class="post-metadata" data-utc="2026-12-22T07:30Z">December 22, 2026 • 07:30 UTC</p>
+        <p class="entry-text">Welcome to the inaugural "Site updates" blog post. Let's dive in.</p>
+        <p class="entry-heading">Apple beta timelines version 2.1</p>
+        <p class="entry-text">Starting us off is Apple beta timelines version 2.1, with a few (small) new features.</p>
+        <p class="entry-text">When cycling between releases, the build section now fades out and back in. It's a small tweak that makes a bigger impact than I anticipated.</p>
+        <p class="entry-text">Second is the ability to copy links to releases. The benefit here is, when receiving a link, the user is directed to the specific release you had in mind, instead of starting on the major version's initial release and them having to navigate around finding what you want them to see.</p>
+        <p class="entry-text">Lastly, iOS 6 and OS X Mountain Lion have made it into the project, marking the first expansion on the earlier side since this project began.</p>
+        <p class="entry-text">(Side note (Dec 21, 2026, 11:40pm PT): I just now committed 2.1. I thought I did earlier today (insert facepalm emoji here))</p>
+        <p class="entry-heading">Asset library</p>
+        <p class="entry-text">This is the whole reason behind this post. Both <a href="https://derekyt.dev/assets">derekyt.dev</a> and <a href="https://beta.derekyt.dev/assets">beta.derekyt.dev</a> now have an auto-updating asset library. Sure, the GitHub repository pages for both also show the sites' assets, but mine's better for a couple reasons.</p>
+        <p class="entry-text">For one, does GitHub have options for different image resolutions? I didn't think so. Any image on either site (main or beta) has three options when you click on it: small, medium, or full-resolution. And to the right of each option name is the resolution of it. Small is one-third the size of full-res and medium is two-thirds.</p>
+        <p class="entry-text">For two, my library shows what files each image is visible on. It's worth noting that this wasn't exactly meant for the end user, rather for me during development (specifically, figuring out if a file can be deleted without asking Codex first), but you might find it useful.</p>
+        <p class="entry-heading">Other updates</p>
+        <p class="entry-text">The refreshed mobile experience that has slowly rolled out over the last several weeks is now limited to iOS 26 and 27. Older versions, along with other mobile clients entirely, use the conventional look.</p>
+        <p class="entry-text">The iOS 26+ experience has also been tweaked. In light appearance, the background now uses a very light, arguably baby blue, instead of sticking with the dark grayish blue intended for a dark appearance. The experience also has a tad more vertical height.</p>
+        <p class="entry-text">Links now feature a fading animation upon hover.</p>
+        <p class="entry-text">The footer should hopefully stick to the bottom of the page now. Plus, the footer no longer promotes the beta companion to this site. I plan on bringing this back soon, but limiting it only to the homepage. It doesn't need to be promoted on every page; it strikes a "we get it dude, you have a beta website too" vibe.</p>
+        <p class="entry-text">A bug in the transition when switching between pages has been fixed, making said transition much smoother when background images are loading in.</p>
+    </div>
+{% include site-footer.html %}
+<script>
+    document.querySelectorAll('[data-utc]').forEach(el => {
+    const date = new Date(el.dataset.utc);
+    el.textContent = "" + date.toLocaleString(undefined, {
+        year: 'numeric', month: 'long', day: 'numeric',
+        hour: 'numeric', minute: '2-digit',
+        timeZoneName: 'short'
+    });
+});
+</script>
+    </div>
+</body>

@@ -462,6 +462,12 @@ h1 {
     padding-top: 0px;
 }
 
+@media (max-width: 600px) {
+    html.ios26-safari body.page-framed-wallpaper #page-scroll#page-scroll {
+        --page-frame-tint: transparent;
+    }
+}
+
 @media (max-width:600px) {
     body {
         background-attachment: scroll;

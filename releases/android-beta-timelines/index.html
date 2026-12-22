@@ -2,27 +2,25 @@
 ---
 <head>
     <title>Android beta timelines releases &#8211; DerekYT</title>
-    <link rel="icon" type="image/png" href="/assets/20260831-favicon.png">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
 <!-- Font information (start) -->
 <link rel="preconnect" href="https://rsms.me/">
 <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
 <!-- Font information (end) -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<link rel="preload" as="image" href="assets/20260610-webimage-dark.png" media="(prefers-color-scheme: dark)">
-<link rel="preload" as="image" href="assets/20260610-webimage-light.png" media="(prefers-color-scheme: light)">
+<link rel="preload" as="image" href="https://derekyt.dev/assets/bg-images/android-beta-timelines/releases-desktop.png">
     <style>
         body {
-            background-image:url('https://derekyt.dev/assets/bg-images/releases-android-beta-timelines-background.png');
-            background-attachment: fixed;
-            background-size:cover;
+            --page-frame-background-mobile: url('https://derekyt.dev/assets/bg-images/android-beta-timelines/releases-mobile.png');
+            --page-frame-background: url('https://derekyt.dev/assets/bg-images/android-beta-timelines/releases-desktop.png');
+            --page-transition-background: url('https://derekyt.dev/assets/bg-images/android-beta-timelines/releases-desktop.png');
             font-family:"Inter", sans-serif;
             text-align:left;
             max-width:750px;
             margin:0 auto;
-            padding-top:30px;
-            padding-bottom:30px;
+            padding: 25px 0px 20px 0px;
             display:flex;
             flex-direction:column;
             min-height:100vh;
@@ -50,30 +48,32 @@
             display: flex;
             justify-content:space-between;
         }
-
-        @media (max-width:600px) and (prefers-color-scheme: light) {
-            body {
-                background-image:url('https://derekyt.dev/assets/bg-images/releases-android-beta-timelines-background-mobile.png');
-                padding-left:15px;
-                padding-right:15px;
-                color: #ffffff;
-            }    
         
-            a:link, a:visited {
-                color: #ffffff;
+        @media (max-width:600px) {
+            body {
+                display:block;
+                max-width:none;
+                margin:0;
+                min-height:100dvh;
+                padding:0;
+                overflow:hidden;
             }
 
-            .nav-links a {
-                color: #ffffff;
+            body::before {
+                display:none;
             }
-            .nav-brand {
-                color: #ffffff;
+
+            body::after {
+                display:none;
+            }
+
+            nav {
+                font-size:14px;
             }
         }
-        
+
         @media (prefers-color-scheme: light) {
             body {
-                background-image:url('https://derekyt.dev/assets/bg-images/releases-android-beta-timelines-background.png');
                 color: #ffffff;
             }    
         
@@ -88,39 +88,14 @@
                 color: #ffffff;
             }
         }
-        
-        @media (max-width:600px) and (prefers-color-scheme: dark) {
-            body {
-                background-image:url('https://derekyt.dev/assets/bg-images/releases-android-beta-timelines-background-mobile.png');
-                padding-left:15px;
-                padding-right:15px;
-                background-color:#0c1015;
-                color: #ffffff;
-            }    
-        
-            a:link, a:visited {
-                color: #ffffff;
-            }
 
-            .nav-links a {
-                color: #ffffff;
-            }
-            .nav-brand {
-                color: #ffffff;
-            }
-        }
-        
         @media (prefers-color-scheme: dark) {
             body {
-                background-image:url('https://derekyt.dev/assets/bg-images/releases-android-beta-timelines-background.png');
-                background-color:#0c1015;
                 color: #ffffff;
-            }    
-        
+            }
             a:link, a:visited {
                 color: #ffffff;
             }
-
             .nav-links a {
                 color: #ffffff;
             }
@@ -162,15 +137,66 @@
         
         .welcome-font {
             margin-top:20px;
-            margin-bottom:15px;
+            margin-bottom:12.5px;
             font-size:36px;
             font-weight:500;
             line-height:1.3;
             letter-spacing:-0.5px;
         }
-        
-        .heading-body-line-height {
-            line-height:25px;
+
+        .version-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px 15px;
+            margin: 15px 0 15px;
+        }
+
+        .version-grid-last {
+            margin: 15px 0px 0px 0px;
+        }
+
+        @media (max-width: 600px) {
+            .version-grid {
+                grid-template-columns: 1fr;
+                gap: 10px 10px;
+                margin: 10px 0 10px;
+            }
+        }
+
+        .one-one {
+            background: url('https://derekyt.dev/assets/bg-images/android-beta-timelines/1-1-web.png')
+                center / 100% 100% no-repeat;
+        }
+
+        .one-zero {
+            background: url('https://derekyt.dev/assets/bg-images/android-beta-timelines/1-0-web.png')
+                center / 100% 100% no-repeat;
+        }
+
+        .grid-column {
+            padding: 15px 15px 5px 15px;
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        .grid-column {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .grid-column::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            transition: opacity 250ms ease;
+            pointer-events: none;
+        }
+
+        .grid-column:hover::after {
+            opacity: 1;
         }
 
         .ver-head-font {
@@ -184,7 +210,7 @@
         .ver-head-font-margin-top {
             font-size:24px;
             gap:10px;
-            margin-top:15px;
+            margin-top:20px;
             letter-spacing:-0.25px;
             font-weight:500;
         }
@@ -199,14 +225,6 @@
             width:100%;
         }
 
-        .update-metadata {
-            margin-top:5px;
-            margin-bottom:5px;
-            font-size:12px;
-            opacity:0.5;
-            letter-spacing:0.25px;
-        }
-
         a:link {
             opacity:0.83;
         }
@@ -219,18 +237,34 @@
             opacity:0.5;
         }
 
-        .summary-font {
-            font-size:28px;
-            font-weight:550;
-            letter-spacing:0.25px;
-        }
-
         .break-height {
             line-height:100%;
         }
 
         .coming-soon {
-            opacity:0.5;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 600px) {
+            .welcome-font {
+                font-size: 32px;
+                margin-bottom: 10px;
+            }
+
+            .ver-head-font {
+                font-size: 22px;
+                margin: 0px 0px 8px 0px;
+            }
+
+            a.link-underline {
+                font-size: 15px;
+                margin: 8px 0px 8px 0px;
+            }
+
+            .grid-column-text-margin {
+                margin: 8px 0px 8px 0px;
+            }
         }
 
         footer {
@@ -242,27 +276,38 @@
     </style>
 </head>
 </style>
-<body>
+<body class="page-framed page-framed-wallpaper">
+    <div id="page-scroll">
     <header>
     {% include site-header.html %}
 </header>
     <div>
         <p class="welcome-font">Android beta timelines releases</p>
-        <p class="ver-head-font-margin-top">Version 1.0.x</p>
-        <p><a class="link-underline" href="/releases/android-beta-timelines/102A" target="_blank">Version 1.0.2 (102A) &#8250;</a></p>
-        <p><a class="link-underline" href="/releases/android-beta-timelines/101A" target="_blank">Version 1.0.1 (101A) &#8250;</a></p>
-        <p><a class="link-underline" href="/releases/android-beta-timelines/10G" target="_blank">Version 1.0 (10G) &#8250;</a></p>
-        <p><a class="link-underline" href="/releases/android-beta-timelines/10G01" target="_blank">Version 1.0 RC 2 (10G01) &#8250;</a></p>
-        <p><a class="link-underline" href="/releases/android-beta-timelines/10F01" target="_blank">Version 1.0 RC (10F01) &#8250;</a></p>
-        <p><a class="link-underline" href="/releases/android-beta-timelines/10E01" target="_blank">Version 1.0 beta 5 (10E01) &#8250;</a></p>
-        <p><a class="link-underline" href="/releases/android-beta-timelines/10D01" target="_blank">Version 1.0 beta 4 (10D01) &#8250;</a></p>
-        <p><a class="link-underline" href="/releases/android-beta-timelines/10C02" target="_blank">Version 1.0 beta 3.1 (10C02) &#8250;</a></p>
-        <p><a class="link-underline" href="/releases/android-beta-timelines/10C01" target="_blank">Version 1.0 beta 3 (10C01) &#8250;</a></p>
-        <p><a class="link-underline" href="/releases/android-beta-timelines/10B01" target="_blank">Version 1.0 beta 2 (10B01) &#8250;</a></p>
-        <p><a class="link-underline" href="/releases/android-beta-timelines/10A01" target="_blank">Version 1.0 beta 1 (10A01) &#8250;</a></p>
+        <p style="margin: 12.5px 0px 15px 0px;">View past releases for Android beta timelines.</p>
+        <div class="version-grid">
+            <div class="one-one grid-column">
+                <p class="ver-head-font">Version 1.1.x</p>
+                <p class="grid-column-text-margin"><a class="link-underline" href="/releases/android-beta-timelines/112A" target="_blank">Version 1.1.2 (112A-1116) &#8250;</a></p>
+                <p class="grid-column-text-margin"><a class="link-underline" href="/releases/android-beta-timelines/111A" target="_blank">Version 1.1.1 (111A-1026) &#8250;</a></p>
+                <p class="grid-column-text-margin"><a class="link-underline" href="/releases/android-beta-timelines/11A" target="_blank">Version 1.1 (11A-0818) &#8250;</a></p>
+            </div>
+
+            <div class="one-zero grid-column">
+                <p class="ver-head-font">Version 1.0.x</p>
+                <p class="grid-column-text-margin"><a class="link-underline" href="/releases/android-beta-timelines/10G" target="_blank">Version 1.0 (10G) &#8250;</a></p>
+                <p class="grid-column-text-margin"><a class="link-underline" href="/releases/android-beta-timelines/10G01" target="_blank">Version 1.0 RC build 2 (10G01) &#8250;</a></p>
+                <p class="grid-column-text-margin"><a class="link-underline" href="/releases/android-beta-timelines/10F01" target="_blank">Version 1.0 RC build (10F01) &#8250;</a></p>
+                <p class="grid-column-text-margin"><a class="link-underline" href="/releases/android-beta-timelines/10E01" target="_blank">Version 1.0 beta 5 (10E01) &#8250;</a></p>
+                <p class="grid-column-text-margin"><a class="link-underline" href="/releases/android-beta-timelines/10D01" target="_blank">Version 1.0 beta 4 (10D01) &#8250;</a></p>
+                <p class="grid-column-text-margin"><a class="link-underline" href="/releases/android-beta-timelines/10C01" target="_blank">Version 1.0 betas 3-3.1 (10C01/10C02) &#8250;</a></p>
+                <p class="grid-column-text-margin"><a class="link-underline" href="/releases/android-beta-timelines/10B01" target="_blank">Version 1.0 beta 2 (10B01) &#8250;</a></p>
+                <p class="grid-column-text-margin"><a class="link-underline" href="/releases/android-beta-timelines/10A01" target="_blank">Version 1.0 beta 1 (10A01) &#8250;</a></p>
+            </div>
+        </div>
     </div>
     <br>
 {% include site-footer.html %}
+    </div>
 <script>
     document.querySelectorAll('[data-utc]').forEach(el => {
     const date = new Date(el.dataset.utc);

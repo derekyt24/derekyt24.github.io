@@ -1,11 +1,29 @@
-/* Wait for an initial paint, then reveal the page. */
-requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-        document.body.classList.add("page-ready");
-    });
-});
+/* Keep the desktop wallpaper on an element instead of the canvas, so it can
+   participate in the page opacity animation. */
+const transitionBody = document.body;
+const transitionStyle = window.getComputedStyle(transitionBody);
+const movedDesktopWallpaper = window.matchMedia('(min-width: 601px)').matches
+    && transitionStyle.backgroundImage !== 'none';
 
-const pageLeaveDuration = 350;
+if (movedDesktopWallpaper) {
+    for (const property of ['background-image', 'background-position', 'background-size', 'background-repeat', 'background-attachment']) {
+        transitionBody.style.setProperty(`--page-transition-${property}`, transitionStyle.getPropertyValue(property));
+    }
+    transitionBody.style.setProperty('background-image', 'none');
+}
+
+/* Let the browser paint the hidden state before revealing the page. */
+function revealPage() {
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            document.body.classList.add("page-ready");
+        });
+    });
+}
+
+revealPage();
+
+const pageLeaveDuration = 200;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 document.addEventListener("click", event => {
@@ -22,16 +40,23 @@ document.addEventListener("click", event => {
     event.preventDefault();
     const bodyStyle = window.getComputedStyle(document.body);
     document.body.style.setProperty("--page-transition-background-color", bodyStyle.backgroundColor);
-    document.body.style.setProperty("--page-transition-background-image", bodyStyle.backgroundImage);
-    document.body.style.setProperty("--page-transition-background-position", bodyStyle.backgroundPosition);
-    document.body.style.setProperty("--page-transition-background-size", bodyStyle.backgroundSize);
-    document.body.style.setProperty("--page-transition-background-repeat", bodyStyle.backgroundRepeat);
-    document.body.style.setProperty("--page-transition-background-attachment", bodyStyle.backgroundAttachment);
+    if (!movedDesktopWallpaper) {
+        const frameImage = document.getElementById('page-scroll')?.style.getPropertyValue('--page-frame-source-image').trim();
+        const image = bodyStyle.backgroundImage !== 'none' ? bodyStyle.backgroundImage : frameImage || 'none';
+        document.body.style.setProperty("--page-transition-background-image", image);
+        document.body.style.setProperty("--page-transition-background-position", bodyStyle.backgroundPosition);
+        document.body.style.setProperty("--page-transition-background-size", bodyStyle.backgroundSize);
+        document.body.style.setProperty("--page-transition-background-repeat", bodyStyle.backgroundRepeat);
+        document.body.style.setProperty("--page-transition-background-attachment", bodyStyle.backgroundAttachment);
+    }
     document.body.classList.add("page-leaving");
     window.setTimeout(() => window.location.assign(destination.href), pageLeaveDuration);
 });
 
-window.addEventListener("pageshow", () => {
+window.addEventListener("pageshow", event => {
+    if (!event.persisted) return;
+
     document.body.classList.remove("page-leaving");
-    document.body.classList.add("page-ready");
+    document.body.classList.remove("page-ready");
+    revealPage();
 });

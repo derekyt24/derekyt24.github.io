@@ -2,7 +2,7 @@
 ---
 <head>
     <title>Home &#8211; DerekYT</title>
-    <link rel="icon" type="image/png" href="/assets/20260831-favicon.png">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
     <!-- Font information (start) -->
      <link rel="preconnect" href="https://rsms.me/">
      <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
@@ -16,7 +16,6 @@
             background-attachment: fixed;
             background-size:cover;
             font-family:"Inter", sans-serif;
-            background-color:#0a1015;
             color: #ffffff;
             text-align:left;
             max-width:800px;
@@ -113,8 +112,12 @@
 
         @media (max-width: 600px) {
             .photo-light, .photo-dark {
-                width: 150px;
-                height: 150px;
+                width: 125px;
+                height: 125px;
+            }
+
+            p {
+                font-size: 14px;
             }
         }        
 
@@ -151,9 +154,11 @@
             letter-spacing: 0.02em;
         }
 
-        .apple-beta-timelines-note-style {
-            background-image: linear-gradient(to right, rgba(56, 123, 142, 0.75), rgba(249, 150, 0, 0.75));
-            margin-top: 15px;
+        .assets-note-style {
+            background-image: url('https://derekyt.dev/assets/bg-images/asset-note-graphic.png');
+            background-size: cover;
+            background-repeat: no-repeat;
+            margin-top: 12.5px;
             padding:14px;
             font-size:15px;
             line-height:1.4;
@@ -162,9 +167,9 @@
             text-decoration: none;
         }
 
-        .apple-beta-timelines-note-style a,
-        .apple-beta-timelines-note-style a:link,
-        .apple-beta-timelines-note-style a:visited {
+        .assets-note-style a,
+        .assets-note-style a:link,
+        .assets-note-style a:visited {
             color: inherit;
             text-decoration: none;
         }
@@ -182,29 +187,24 @@
         }
         
         .body-text-main {
-            line-height: 25px;
             margin: 15px 0px 5px 0px;
         }
 
         .body-text {
-            line-height: 25px;
             margin: 7.5px 0px 5px 0px;
+        }
+
+        .body-text-main,
+        .body-text {
+            line-height: 24px;
         }
 
         img {
             border-radius: 7px;
         }
 
-        hr {
-            border:0;
-            border-radius:25px;
-            height:2px;
-            width:100%;
-        }
-
         .project-selector {
-            margin-top:5px;
-            margin-bottom:7.5px;
+            margin:5px 0 7.5px;
             font-size:18px;
             font-weight:500;
         }
@@ -285,10 +285,20 @@
         }
 
         @media (max-width:600px) {
+            .welcome-font {
+                font-size: 32px;
+                margin: 17.5px 0 17.5px;
+            }
+
             .project-card {
                 padding:15px;
                 border-radius:10px;
                 width: calc(100% - 30px)
+            }
+
+            .project-description {
+                font-size: 15px;
+                line-height: 23px;
             }
         }                
 
@@ -316,6 +326,10 @@
         }
 
         @media (max-width: 600px) {
+            h2.featured {
+                font-size: 24px;
+            }
+
             .project-frame {
                 flex-direction:column;
                 max-height:none;
@@ -419,18 +433,20 @@
     <header>
     {% include site-header.html %}
     </header>
-    <a class="link-underline" href="https://derekyt.dev/example">
+    <a class="link-underline" href="/example">
     <div class="spaces-label-style" hidden>
         <p class="spaces-label-main">Live on Twitter (X) Spaces: Talking WWDC26! Come listen!</p>
         <p class="spaces-label-data" data-utc="2026-06-08T23:00Z">June 8, 2026 at 23:00 UTC</p>
     </div>
     </a>
-    <div hidden class="apple-beta-timelines-note-style">Apple beta timelines version 2.0 is here. <a href="https://derekyt.dev/projects/apple-beta-timelines">Click here</a> to get a look.</div>
+    <a class="link-underline" href="/blog/02">
+    <div class="assets-note-style">Site updates: Dec 21, 2026</div>
+    </a>
     <p class="welcome-font">Welcome!</p>
     <img class="photo-light" src="assets/20260827-profilepic-light.jpg" width="225px" height="225px">
     <img class="photo-dark" src="assets/20260827-profilepic-dark.jpg" width="225px" height="225px">
     <p class="body-text-main">Hi! I'm Derek. Student, learning dev, and enthusiast for tech, (modern) cars, and weather.</p>
-    <p class="body-text">I make the Apple beta timelines, Android beta timelines, and compatibility charts projects. You can find links to those on the <a href="/projects">Projects</a> page.</p>
+    <p class="body-text">Alongside this site, I created and currently maintain the Apple beta timelines, Android beta timelines, and compatibility charts projects. You can learn more about them by heading over to <a href="/projects">Projects</a>.</p>
     <h2 class="featured">Featured project</h2>
     <section class="project-selector" aria-label="Project details">
         <div class="project-card project-apple">
@@ -439,7 +455,7 @@
                 <section data-project="apple">
                     <p class="project-selector">Apple beta timelines</p>
                     <p class="project-description">An extensive library of release dates for builds of Apple platforms.</p>
-                    <p class="project-links"><a class="custom-underline" href="https://derekyt.dev/projects/apple-beta-timelines">Project link</a> <span style="font-weight:700;">&middot;</span> <a href="/releases/apple-beta-timelines/">Release notes</a></p>
+                    <p class="project-links"><a class="custom-underline" href="/projects/apple-beta-timelines">Project link</a> <span style="font-weight:700;">&middot;</span> <a href="/releases/apple-beta-timelines/">Release notes</a></p>
                     <p class="project-links-legacy">Legacy version: <a href="https://drive.google.com/drive/folders/1Vw2k4fz856dKxGk3J6SnUQwa-9xgCM7D?usp=sharing" target="_blank" rel="noopener">click here</a></p>
                 </section>
             </div>

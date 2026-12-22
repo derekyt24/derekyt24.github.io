@@ -1,7 +1,10 @@
 /* Optional inset scrolling viewport for pages with a #page-scroll wrapper. */
 body.page-framed {
     --page-frame-tint: rgba(0, 0, 0, 0.25);
-    --page-transition-background: var(--page-frame-background);
+    --page-transition-background: var(--page-frame-background, var(--page-frame-background-image, none));
+}
+
+body.page-framed {
     display: flex;
     flex-direction: column;
 }
@@ -19,7 +22,7 @@ body.page-framed #page-scroll {
 }
 
 @media (max-width: 600px) {
-    body.page-framed {
+    html.ios26-safari body.page-framed {
         display: block;
         width: 100%;
         max-width: none;
@@ -30,16 +33,16 @@ body.page-framed #page-scroll {
         background-attachment: scroll;
     }
 
-    body.page-framed::before,
-    body.page-framed::after {
+    html.ios26-safari body.page-framed::before,
+    html.ios26-safari body.page-framed::after {
         display: none;
     }
 
-    body.page-framed #page-scroll {
+    html.ios26-safari body.page-framed #page-scroll {
         box-sizing: border-box;
         width: calc(100% - 30px);
-        height: calc(100dvh - 30px);
-        margin: 15px;
+        height: calc(100dvh - 20px);
+        margin: 10px 15px;
         overflow-x: hidden;
         overflow-y: auto;
         overscroll-behavior-y: contain;
@@ -53,15 +56,15 @@ body.page-framed #page-scroll {
         padding: calc(20px + env(safe-area-inset-top)) 15px calc(20px + env(safe-area-inset-bottom));
     }
 
-    body.page-framed #page-scroll > header,
-    body.page-framed #page-scroll > div,
-    body.page-framed #page-scroll > footer {
+    html.ios26-safari body.page-framed #page-scroll > header,
+    html.ios26-safari body.page-framed #page-scroll > div #page-scroll,
+    html.ios26-safari body.page-framed #page-scroll > footer {
         width: min(100%, 750px);
         margin-left: auto;
         margin-right: auto;
     }
 
-    body.page-framed nav {
+    html.ios26-safari body.page-framed nav {
         font-size: 14px;
     }
 }

@@ -1,0 +1,1026 @@
+---
+---
+<head>
+    <title>Assets &#8211; DerekYT</title>
+<!-- Font information (start) -->
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<!-- Font information (end) -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+{% include meta.html %}
+    <style>
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        body {
+            background-image: var(--page-frame-background-image, none);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size:cover;
+            font-family: "Inter", sans-serif;
+            color:#ffffff;
+            font-variation-settings: "wdth" 100;
+            text-align:left;
+            max-width:750px;
+            margin:0 auto;
+            padding: max(20px, env(safe-area-inset-top))
+                     max(20px, env(safe-area-inset-right))
+                     max(25px, env(safe-area-inset-bottom))
+                     max(20px, env(safe-area-inset-left));        
+            display:flex;
+            flex-direction:column;
+            min-height:100vh;
+            line-height:1.4;
+            letter-spacing:0px;
+        }
+
+        @media (max-width:600px) {
+            body {
+                background-attachment:scroll;
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            body {
+                --page-frame-background-image: url('/assets/bg-images/assets-desktop.png');
+            }
+
+            body::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.25);
+                backdrop-filter: blur(50px);
+                -webkit-backdrop-filter: blur(50px);
+                pointer-events: none;
+                z-index: -1;
+            }            
+            
+            #beta-modal {
+                background-color: #ffffff;
+                color: #1a2530;
+            }
+
+            #beta-modal-dismiss {
+                background-color: rgba(79, 196, 255, 0.5);
+                color: #1a2530;
+            }
+        }
+
+        @media (max-width:600px) and (prefers-color-scheme: light) {
+            body {
+                --page-frame-background-image: url('/assets/bg-images/assets-mobile.png');
+            }
+
+            body::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.25);
+                backdrop-filter: blur(50px);
+                -webkit-backdrop-filter: blur(50px);
+                pointer-events: none;
+                z-index: -1;
+            }            
+            
+            #beta-modal {
+                background-color: #ffffff;
+                color: #1a2530;
+            }
+
+            #beta-modal-dismiss {
+                background-color: rgba(79, 196, 255, 0.5);
+                color: #1a2530;
+            }
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body {
+                --page-frame-background-image: url('/assets/bg-images/assets-desktop.png');
+            }
+
+            body::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.5);
+                backdrop-filter: blur(50px);
+                -webkit-backdrop-filter: blur(50px);
+                pointer-events: none;
+                z-index: -1;
+            }            
+            
+            #beta-modal {
+                background-color: #1a2530;
+                color: #ffffff;
+            }
+
+            #beta-modal-dismiss {
+                background-color: rgba(79, 196, 255, 0.5);
+                color: #ffffff;
+            }
+        }
+
+        @media (max-width:600px) and (prefers-color-scheme: dark) {
+            body {
+                --page-frame-background-image: url('/assets/bg-images/assets-mobile.png');
+            }
+
+            body::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.5);
+                backdrop-filter: blur(50px);
+                -webkit-backdrop-filter: blur(50px);
+                pointer-events: none;
+                z-index: -1;
+            }
+            
+            #beta-modal {
+                background-color: #1a2530;
+                color: #ffffff;
+            }
+
+            #beta-modal-dismiss {
+                background-color: rgba(79, 196, 255, 0.5);
+                color: #ffffff;
+            }
+        }
+
+        .wip-label {
+            background-color: rgba(118, 173, 255, 0.5);
+            margin-top: 15px;
+            padding:14px;
+            font-size:15px;
+            line-height:1.4;
+            letter-spacing:0em;
+            border-radius: 7px;
+        }
+
+        .apple-beta-timelines-note-style a,
+        .apple-beta-timelines-note-style a:link,
+        .apple-beta-timelines-note-style a:visited {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .welcome-font {
+            margin-top:20px;
+            margin-bottom:5px;
+            font-size:36px;
+            font-weight:500;
+            letter-spacing:-0.02em;
+        }
+
+        .asset-card {
+            box-sizing: border-box;
+            display: flex;
+            background: rgba(0,0,0,0.5);
+            padding: 12px;
+            border-radius: 7px;
+            max-width: 100%;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .disabled {
+            opacity: 0.5;
+            cursor:not-allowed;
+        }
+
+        .asset-card:has(img.asset-img) {
+            width: 100%;
+            border: 0;
+            color: inherit;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .asset-card:has(svg.asset-svg) {
+            width: 100%;
+            border: 0;
+            color: inherit;
+            font: inherit;
+            text-align: left;
+            cursor: default;
+        }        
+
+        .asset-card:has(img.asset-img):focus-visible {
+            outline: 2px rgba(255,255,255,0.5);
+            outline-offset: 3px;
+        }
+
+        img.asset-img {
+            display: inline-flex;
+            align-self: flex-start;
+            margin-top: 8.4px;
+            border-radius: 3px;
+            object-fit: cover;
+            margin-right: 8px;
+            width: 25px;
+            height: 25px;
+            object-fit: cover;
+        }
+
+        svg.asset-svg {
+            display: inline-flex;
+            border-radius: 3px;
+            object-fit: cover;
+            margin-right: 8px;
+            width: 25px;
+            height: 25px;
+            object-fit: cover;
+        }        
+
+        .asset-text {
+            display: inline-flex;
+            line-height: 25px;
+        }
+
+        .asset-file-info {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .asset-usage {
+            font-size: 12px;
+            line-height: 1.4;
+            opacity: 0.72;
+            overflow-wrap: anywhere;
+        }
+
+        .asset-file-entry .asset-usage {
+            margin: -5px 0 10px 45px;
+        }
+
+        .asset-usage summary {
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .asset-usage summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .asset-usage summary::before {
+            content: '';
+            display: inline-block;
+            flex: 0 0 0.75em;
+            width: 0.75em;
+            height: 0.75em;
+            margin-right: 0.2em;
+            background: currentColor;
+            clip-path: polygon(25% 10%, 78% 50%, 25% 90%);
+            transition: transform var(--usage-duration, 400ms) cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        .asset-usage[data-expanded='true'] summary::before {
+            transform: rotate(90deg);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .asset-usage summary::before {
+                transition: none;
+            }
+        }
+
+        .asset-usage ul {
+            max-height: 180px;
+            margin: 4px 0 2px;
+            padding-left: 18px;
+            overflow: auto;
+        }
+
+        .asset-usage a {
+            color: inherit;
+        }
+
+        .asset-path {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0 7px;
+            margin: 10px 0 12px;
+            font-size: 20px;
+            font-weight: 500;
+            overflow-wrap: anywhere;
+        }
+
+        .asset-path a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .asset-path a:hover {
+            text-decoration: underline;
+        }
+
+        #asset-browser:empty {
+            display: none;
+        }
+
+        .asset-card.folder-card {
+            width: 100%;
+            border: 0;
+            color: inherit;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .asset-card.file-card {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .asset-file-link {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .asset-card:focus-visible {
+            outline: 2px solid rgba(255,255,255,0.7);
+            outline-offset: 3px;
+        }
+
+        .asset-empty-state {
+            opacity: 0.7;
+        }
+
+        .asset-card svg.asset-svg {
+            fill: currentColor;
+        }
+
+        .asset-empty-state:empty {
+            display: none;
+        }
+
+        #asset-preview-dialog {
+            opacity: 0;
+            transition: opacity var(--asset-transition-duration, 500ms) ease;
+            box-sizing: border-box;
+            width: min(800px, calc(100% - 30px));
+            max-width: 800px;
+            max-height: calc(100% - 32px);
+            padding: 20px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            color: #ffffff;
+            background: #17212b;
+            box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        #asset-preview-dialog::backdrop {
+            background: var(--asset-preview-backdrop-color, rgba(0, 0, 0, 0));
+            transition:
+                background-color var(--asset-transition-duration, 500ms) ease,
+                backdrop-filter var(--asset-transition-duration, 500ms) ease,
+                -webkit-backdrop-filter var(--asset-transition-duration, 500ms) ease;
+            backdrop-filter: blur(var(--asset-preview-backdrop-blur, 0px));
+            -webkit-backdrop-filter: blur(var(--asset-preview-backdrop-blur, 0px));
+        }
+
+        #asset-preview-dialog[open]:not(.is-closing) {
+            opacity: 1;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #asset-preview-dialog,
+            #asset-preview-dialog::backdrop {
+                transition: none;
+            }
+        }
+
+        .asset-preview-close {
+            display: grid;
+            width: 30px;
+            height: 30px;
+            flex: 0 0 30px;
+            place-items: center;
+            margin: 0;
+            border: 0;
+            border-radius: 50%;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.12);
+            font-size: 23px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .asset-preview-title {
+            flex: 1;
+            min-width: 0;
+            margin: 0;
+            overflow-wrap: anywhere;
+            font-size: 28px;
+        }
+
+        .asset-preview-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        #asset-preview-image {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 55vh;
+            object-fit: contain;
+            margin: 0 auto 22px;
+            border-radius: 5px;
+        }
+
+        .asset-download-options {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .asset-download-button {
+            display: flex;
+            min-height: 50px;
+            align-items: center;
+            justify-content: left;
+            gap: 5px;
+            padding: 10px 10px;
+            border: 0;
+            border-radius: 9px;
+            color: #ffffff;
+            background: #0078F9;
+            font-size: 15px;
+            line-height: 1.25;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .asset-download-button:hover {
+            background: #1685ff;
+        }
+
+        .asset-download-button:focus-visible,
+        .asset-preview-close:focus-visible {
+            outline: 2px solid #ffffff;
+            outline-offset: 3px;
+        }
+
+        .asset-download-button svg {
+            width: 21px;
+            height: 21px;
+            flex: 0 0 21px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        @media (max-width: 600px) {
+            #asset-preview-dialog {
+                padding: 25px;
+            }
+
+            .asset-download-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        a:link {
+            color:inherit;
+            opacity:0.83;
+        }
+
+        a:hover {
+            color:inherit;
+            opacity:0.67;
+        }
+
+        a:visited {
+            color:inherit;
+            opacity:0.5;
+        }
+
+        footer {
+            font-size:10px;
+            letter-spacing:0.25px;
+            opacity:0.5;
+            margin-top:auto;
+            padding-top:50px;
+        }
+    </style>
+</head>
+<body class="page-framed page-framed-wallpaper">
+    <div id="page-scroll">
+    <header>
+    {% include site-header.html %}
+    <div>
+        <p class="wip-label">Heads up: this page is a work in progress.</p>
+    </div>
+    <h1 class="welcome-font">Assets</h1>
+    </header>
+    <div id="asset-folder-view">
+        <h2 id="asset-path" class="asset-path" aria-label="Current folder"></h2>
+        <div id="asset-browser"></div>
+        <p id="asset-empty-state" class="asset-empty-state" role="status"></p>
+    </div>
+    {% include generated-asset-manifest.html %}
+    <dialog id="asset-preview-dialog" aria-labelledby="asset-preview-title">
+        <div class="asset-preview-header">
+            <h2 id="asset-preview-title" class="welcome-font asset-preview-title"></h2>
+            <button class="asset-preview-close" type="button" aria-label="Close image preview">×</button>
+        </div>
+        <img id="asset-preview-image" alt="">
+        <div class="asset-download-options" aria-label="Download image size options">
+            <button class="asset-download-button" type="button" data-scale="1/3" data-size-name="Small"></button>
+            <button class="asset-download-button" type="button" data-scale="2/3" data-size-name="Medium"></button>
+            <button class="asset-download-button" type="button" data-scale="1" data-size-name="Full-res"></button>
+        </div>
+        <p id="asset-download-status" role="status" aria-live="polite" style="margin: 12px 0 0;"></p>
+    </dialog>
+    {% include site-footer.html %}
+    <script>
+        (() => {
+            const dialog = document.getElementById('asset-preview-dialog');
+            const folderView = document.getElementById('asset-folder-view');
+            const browser = document.getElementById('asset-browser');
+            const breadcrumb = document.getElementById('asset-path');
+            const emptyState = document.getElementById('asset-empty-state');
+            const preview = document.getElementById('asset-preview-image');
+            const title = document.getElementById('asset-preview-title');
+            const status = document.getElementById('asset-download-status');
+            const closeButton = dialog.querySelector('.asset-preview-close');
+            const downloadButtons = [...dialog.querySelectorAll('.asset-download-button')];
+            const manifest = JSON.parse(document.getElementById('asset-directory-manifest').textContent);
+            const knownFolders = new Set(manifest.directories);
+            const previewableExtensions = new Set(['.avif', '.gif', '.jpeg', '.jpg', '.png', '.webp']);
+            const transitionDuration = 250;
+            let sourceUrl = '';
+            let fileName = '';
+            let lastFocusedElement = null;
+            let folderTransitionBusy = false;
+            let folderTransitionQueued = false;
+            let previewClosing = false;
+
+            dialog.style.setProperty('--asset-transition-duration', `${transitionDuration}ms`);
+
+            const downloadIcon = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>';
+            let currentDimensions = null;
+
+            function dimensionsAtScale(scale) {
+                const sourceWidth = currentDimensions?.width || preview.naturalWidth;
+                const sourceHeight = currentDimensions?.height || preview.naturalHeight;
+                return {
+                    width: Math.max(1, Math.floor(sourceWidth * scale)),
+                    height: Math.max(1, Math.floor(sourceHeight * scale))
+                };
+            }
+
+            function updateDownloadLabels() {
+                downloadButtons.forEach((button) => {
+                    const scale = button.dataset.scale === '1/3' ? 1 / 3
+                        : button.dataset.scale === '2/3' ? 2 / 3 : 1;
+                    const { width, height } = dimensionsAtScale(scale);
+                    const sizeLabel = button.dataset.sizeName === 'full-size' ? 'full-size' : `${button.dataset.sizeName}`;
+                    const icon = document.createElement('span');
+                    icon.innerHTML = downloadIcon;
+                    const label = document.createElement('span');
+                    label.textContent = `${sizeLabel} (${width}x${height})`;
+                    button.replaceChildren(icon.firstElementChild, label);
+                });
+            }
+
+            function getDownloadName(sizeName, extension) {
+                const dot = fileName.lastIndexOf('.');
+                const stem = dot > 0 ? fileName.slice(0, dot) : fileName;
+                return `${stem}-${sizeName}.${extension}`;
+            }
+
+            function triggerDownload(url, name) {
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = name;
+                document.body.append(link);
+                link.click();
+                link.remove();
+            }
+
+            async function downloadVariant(button) {
+                const scaleValue = button.dataset.scale;
+                const sizeName = button.dataset.sizeName;
+                status.textContent = 'Preparing image…';
+                downloadButtons.forEach((item) => { item.disabled = true; });
+
+                try {
+                    if (scaleValue === '1') {
+                        triggerDownload(sourceUrl, fileName);
+                        status.textContent = '';
+                        return;
+                    }
+
+                    const scale = scaleValue === '1/3' ? 1 / 3 : 2 / 3;
+                    const { width, height } = dimensionsAtScale(scale);
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const context = canvas.getContext('2d');
+                    if (!context) throw new Error('Canvas is unavailable.');
+                    let sourceImage = preview;
+                    let bitmap = null;
+                    if ('createImageBitmap' in window) {
+                        const response = await fetch(sourceUrl);
+                        if (!response.ok) throw new Error('Could not load the original image.');
+                        bitmap = await createImageBitmap(await response.blob());
+                        sourceImage = bitmap;
+                    }
+                    context.drawImage(sourceImage, 0, 0, width, height);
+                    bitmap?.close();
+
+                    const sourceType = (preview.currentSrc || sourceUrl).match(/\.(png|jpe?g|webp)(?:[?#]|$)/i)?.[1]?.toLowerCase();
+                    const mimeType = sourceType === 'jpg' || sourceType === 'jpeg' ? 'image/jpeg'
+                        : sourceType === 'webp' ? 'image/webp' : 'image/png';
+                    const blob = await new Promise((resolve, reject) => {
+                        canvas.toBlob((result) => result ? resolve(result) : reject(new Error('Could not create the resized image.')), mimeType, 0.92);
+                    });
+                    const actualMimeType = blob.type || mimeType;
+                    const extension = actualMimeType === 'image/jpeg' ? 'jpg' : actualMimeType === 'image/webp' ? 'webp' : 'png';
+                    const objectUrl = URL.createObjectURL(blob);
+                    triggerDownload(objectUrl, getDownloadName(sizeName, extension));
+                    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+                    status.textContent = '';
+                } catch (error) {
+                    status.textContent = `Could not prepare this download: ${error.message}`;
+                } finally {
+                    downloadButtons.forEach((item) => { item.disabled = false; });
+                }
+            }
+
+            function fileUrl(path) {
+                return `/assets/${path.split('/').map(encodeURIComponent).join('/')}`;
+            }
+
+            function makeUsageDetails(entry) {
+                const details = document.createElement('details');
+                details.className = 'asset-usage';
+                const summary = document.createElement('summary');
+                const pages = entry.pages || [];
+                summary.textContent = pages.length
+                    ? `Visible on ${pages.length} ${pages.length === 1 ? 'file' : 'files'}`
+                    : 'No files found';
+                details.append(summary);
+
+                if (pages.length) {
+                    const list = document.createElement('ul');
+                    details.append(list);
+
+                    let animation;
+                    let expanded = false;
+                    let listPopulated = false;
+                    function populateList() {
+                        if (listPopulated) return;
+                        const fragment = document.createDocumentFragment();
+                        pages.forEach((page) => {
+                            const item = document.createElement('li');
+                            const link = document.createElement('a');
+                            link.href = page.url;
+                            link.textContent = page.path;
+                            item.append(link);
+                            fragment.append(item);
+                        });
+                        list.append(fragment);
+                        listPopulated = true;
+                    }
+                    details.dataset.expanded = 'false';
+                    summary.addEventListener('click', (event) => {
+                        populateList();
+                        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !details.animate) return;
+                        event.preventDefault();
+
+                        const startHeight = details.getBoundingClientRect().height;
+                        animation?.cancel();
+                        expanded = !expanded;
+                        details.dataset.expanded = String(expanded);
+                        details.open = true;
+
+                        const endHeight = expanded
+                            ? details.scrollHeight
+                            : summary.getBoundingClientRect().height;
+                        details.style.overflow = 'hidden';
+                        animation = details.animate(
+                            [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
+                            { duration: 400, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' }
+                        );
+                        animation.onfinish = () => {
+                            details.open = expanded;
+                            details.style.overflow = '';
+                            animation = null;
+                        };
+                    });
+                    details.addEventListener('toggle', () => {
+                        if (details.open) populateList();
+                        if (!animation) {
+                            expanded = details.open;
+                            details.dataset.expanded = String(expanded);
+                        }
+                    });
+                }
+                return details;
+            }
+
+            function parentFolder(path) {
+                const slash = path.lastIndexOf('/');
+                return slash < 0 ? '' : path.slice(0, slash);
+            }
+
+            function makeIcon(kind) {
+                const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                svg.setAttribute('class', 'asset-svg');
+                svg.setAttribute('aria-hidden', 'true');
+                svg.setAttribute('viewBox', '0 0 24 24');
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', kind === 'folder'
+                    ? 'M3 6.5A1.5 1.5 0 0 1 4.5 5H10l2 2h7.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Z'
+                    : 'M6 3h8l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm7 1v4h4');
+                svg.append(path);
+                return svg;
+            }
+
+            function updateAddress(folder, replace = false) {
+                const url = new URL(window.location.href);
+                if (folder) url.searchParams.set('folder', folder);
+                else url.searchParams.delete('folder');
+                window.history[replace ? 'replaceState' : 'pushState']({}, '', url);
+            }
+
+            function goToFolder(folder) {
+                updateAddress(folder);
+                transitionFolderView();
+                document.getElementById('page-scroll').scrollTop = 0;
+            }
+
+            function transitionFolderView() {
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    renderFolderFromAddress();
+                    return;
+                }
+                if (folderTransitionBusy) {
+                    folderTransitionQueued = true;
+                    return;
+                }
+
+                folderTransitionBusy = true;
+                const previousOpacity = folderView.style.opacity;
+                const previousTransition = folderView.style.transition;
+                const visibleOpacity = window.getComputedStyle(folderView).opacity;
+                folderView.style.transition = `opacity ${transitionDuration}ms ease`;
+                folderView.style.opacity = '0';
+                window.setTimeout(() => {
+                    renderFolderFromAddress();
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            folderView.style.opacity = visibleOpacity;
+                            window.setTimeout(() => {
+                                folderView.style.transition = previousTransition;
+                                folderView.style.opacity = previousOpacity;
+                                folderTransitionBusy = false;
+                                if (folderTransitionQueued) {
+                                    folderTransitionQueued = false;
+                                    transitionFolderView();
+                                }
+                            }, transitionDuration);
+                        });
+                    });
+                }, transitionDuration);
+            }
+
+            function closePreview() {
+                if (!dialog.open || previewClosing) return;
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    dialog.close();
+                    return;
+                }
+
+                previewClosing = true;
+                dialog.classList.add('is-closing');
+                dialog.style.opacity = '0';
+                dialog.style.setProperty('--asset-preview-backdrop-color', 'rgba(0, 0, 0, 0)');
+                dialog.style.setProperty('--asset-preview-backdrop-blur', '0px');
+                window.setTimeout(() => {
+                    if (dialog.open) dialog.close();
+                    dialog.classList.remove('is-closing');
+                    dialog.style.removeProperty('opacity');
+                    previewClosing = false;
+                }, transitionDuration);
+            }
+
+            function renderBreadcrumb(folder) {
+                breadcrumb.replaceChildren();
+                const segments = ['assets', ...(folder ? folder.split('/') : [])];
+                let partialFolder = '';
+                segments.forEach((segment, index) => {
+                    if (index) {
+                        breadcrumb.append(document.createTextNode(' / '));
+                        partialFolder += `${partialFolder ? '/' : ''}${segment}`;
+                    }
+                    if (index === segments.length - 1) {
+                        breadcrumb.append(document.createTextNode(segment));
+                        return;
+                    }
+                    const link = document.createElement('a');
+                    const destinationFolder = partialFolder;
+                    link.href = destinationFolder ? `?folder=${encodeURIComponent(destinationFolder)}` : '/assets/';
+                    link.textContent = segment;
+                    link.addEventListener('click', (event) => {
+                        event.preventDefault();
+                        goToFolder(destinationFolder);
+                    });
+                    breadcrumb.append(link);
+                });
+            }
+
+            function renderFolderFromAddress() {
+                const folder = new URL(window.location.href).searchParams.get('folder') || '';
+                browser.replaceChildren();
+                emptyState.textContent = '';
+
+                if (folder && !knownFolders.has(folder)) {
+                    renderBreadcrumb('');
+                    emptyState.textContent = 'That folder could not be found.';
+                    return;
+                }
+
+                renderBreadcrumb(folder);
+
+                if (folder) {
+                    const parent = parentFolder(folder);
+                    const backButton = document.createElement('button');
+                    backButton.type = 'button';
+                    backButton.className = 'asset-card folder-card';
+                    backButton.append(makeIcon('folder'));
+                    const backLabel = document.createElement('span');
+                    backLabel.className = 'asset-text';
+                    backLabel.textContent = parent ? `.. (${parent.split('/').pop()})` : '.. (assets)';
+                    backButton.append(backLabel);
+                    backButton.addEventListener('click', () => goToFolder(parent));
+                    browser.append(backButton);
+                }
+
+                const childFolders = manifest.directories
+                    .filter((path) => parentFolder(path) === folder)
+                    .sort((a, b) => a.split('/').pop().localeCompare(b.split('/').pop(), undefined, { sensitivity: 'base' }));
+                childFolders.forEach((path) => {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'asset-card folder-card';
+                    button.dataset.folder = path;
+                    button.append(makeIcon('folder'));
+                    const label = document.createElement('span');
+                    label.className = 'asset-text';
+                    label.textContent = path.split('/').pop();
+                    button.append(label);
+                    browser.append(button);
+                });
+
+                const files = manifest.files
+                    .filter((entry) => parentFolder(entry.path) === folder)
+                    .sort((a, b) => a.path.split('/').pop().localeCompare(b.path.split('/').pop(), undefined, { sensitivity: 'base' }));
+                files.forEach((entry) => {
+                    const path = entry.path;
+                    const name = path.split('/').pop();
+                    const extension = `.${name.split('.').pop()}`.toLowerCase();
+                    if (previewableExtensions.has(extension)) {
+                        const card = document.createElement('div');
+                        card.className = 'asset-card';
+                        card.setAttribute('role', 'button');
+                        card.setAttribute('tabindex', '0');
+                        card.setAttribute('aria-haspopup', 'dialog');
+                        if (entry.dimensions) {
+                            card.dataset.width = entry.dimensions.width;
+                            card.dataset.height = entry.dimensions.height;
+                        }
+                        const thumbnail = document.createElement('img');
+                        thumbnail.className = 'asset-img';
+                        thumbnail.loading = 'lazy';
+                        thumbnail.decoding = 'async';
+                        thumbnail.src = fileUrl(path);
+                        thumbnail.alt = '';
+                        const info = document.createElement('span');
+                        info.className = 'asset-file-info';
+                        const label = document.createElement('span');
+                        label.className = 'asset-text';
+                        label.textContent = name;
+                        info.append(label, makeUsageDetails(entry));
+                        card.append(thumbnail, info);
+                        browser.append(card);
+                    } else {
+                        const entryCard = document.createElement('div');
+                        entryCard.className = 'asset-file-entry';
+                        const card = document.createElement('div');
+                        card.className = 'asset-card file-card';
+                        const link = document.createElement('a');
+                        link.className = 'asset-file-link';
+                        link.href = fileUrl(path);
+                        link.append(makeIcon('file'));
+                        const info = document.createElement('span');
+                        info.className = 'asset-file-info';
+                        link.className = 'asset-text';
+                        info.textContent = name;
+                        link.append(info);
+                        card.append(link);
+                        entryCard.append(card, makeUsageDetails(entry));
+                        browser.append(entryCard);
+                    }
+                });
+
+                if (!childFolders.length && !files.length) {
+                    emptyState.textContent = 'This folder is empty.';
+                }
+            }
+
+            browser.addEventListener('click', (event) => {
+                if (event.target.closest('details.asset-usage')) return;
+                const folderButton = event.target.closest('button[data-folder]');
+                if (folderButton) {
+                    goToFolder(folderButton.dataset.folder);
+                    return;
+                }
+                const card = event.target.closest('.asset-card[role="button"]');
+                if (!card) return;
+                const thumbnail = card.querySelector('img.asset-img');
+                if (!thumbnail) return;
+                currentDimensions = card.dataset.width && card.dataset.height
+                    ? { width: Number(card.dataset.width), height: Number(card.dataset.height) }
+                    : null;
+                sourceUrl = new URL(thumbnail.getAttribute('src'), window.location.href).href;
+                fileName = decodeURIComponent(new URL(sourceUrl).pathname.split('/').pop());
+                title.textContent = fileName;
+                preview.src = sourceUrl;
+                preview.alt = `Full-resolution preview of ${fileName}`;
+                status.textContent = '';
+                lastFocusedElement = card;
+                preview.onload = updateDownloadLabels;
+                if (preview.complete && preview.naturalWidth) updateDownloadLabels();
+                dialog.classList.remove('is-closing');
+                previewClosing = false;
+                dialog.style.opacity = '0';
+                dialog.style.setProperty('--asset-preview-backdrop-color', 'rgba(0, 0, 0, 0)');
+                dialog.style.setProperty('--asset-preview-backdrop-blur', '0px');
+                dialog.showModal();
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    dialog.style.removeProperty('opacity');
+                    dialog.style.setProperty('--asset-preview-backdrop-color', 'rgba(0, 0, 0, 0.68)');
+                    dialog.style.setProperty('--asset-preview-backdrop-blur', '8px');
+                } else {
+                    void dialog.offsetWidth;
+                    window.requestAnimationFrame(() => {
+                        window.requestAnimationFrame(() => {
+                            dialog.style.removeProperty('opacity');
+                            dialog.style.setProperty('--asset-preview-backdrop-color', 'rgba(0, 0, 0, 0.68)');
+                            dialog.style.setProperty('--asset-preview-backdrop-blur', '8px');
+                        });
+                    });
+                }
+                closeButton.focus();
+            });
+
+            browser.addEventListener('keydown', (event) => {
+                if (event.target.closest('details.asset-usage')) return;
+                const card = event.target.closest('.asset-card[role="button"]');
+                if (!card || (event.key !== 'Enter' && event.key !== ' ')) return;
+                event.preventDefault();
+                card.querySelector('img.asset-img')?.click();
+            });
+
+            window.addEventListener('popstate', transitionFolderView);
+            renderFolderFromAddress();
+
+            closeButton.addEventListener('click', closePreview);
+            dialog.addEventListener('click', (event) => {
+                if (event.target === dialog) closePreview();
+            });
+            dialog.addEventListener('cancel', (event) => {
+                event.preventDefault();
+                closePreview();
+            });
+            dialog.addEventListener('close', () => lastFocusedElement?.focus());
+            downloadButtons.forEach((button) => {
+                button.addEventListener('click', () => downloadVariant(button));
+            });
+        })();
+    </script>
+    </div>
+</body>
