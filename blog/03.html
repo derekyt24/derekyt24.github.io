@@ -1,0 +1,243 @@
+---
+---
+<head>
+    <title>Let's talk about vibe coding &#8211; DerekYT</title>
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+<!-- Font information (start) -->
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<!-- Font information (end) -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <style>
+        body {
+            --page-frame-background-image: url('https://derekyt.dev/assets/blog/03.png');
+            background-attachment: fixed;
+            background-size:cover;
+            color:#ffffff;
+            font-family:"Inter", sans-serif;
+            text-align:left;
+            max-width:750px;
+            margin:0 auto;
+            padding:25px 20px 25px 20px;
+            display:flex;
+            flex-direction:column;
+            min-height:100vh;
+        }
+
+        b {
+            font-weight:550;
+        }
+
+        :root {
+            font-family: Inter, sans-serif;
+            font-feature-settings: 'liga' 1, 'calt' 1;
+        }
+        @supports (font-variation-settings: normal) {
+            :root { font-family: InterVariable, sans-serif; }
+        }
+
+        @font-face {
+            font-family: "SF Pro";
+            src: url("https://derekyt.dev/assets/fonts/SF-Pro.woff2") format("woff2");
+            font-weight: 1 1000;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: "SF Pro";
+            src: url("https://derekyt.dev/assets/fonts/SF-Pro-Italic.woff2") format("woff2");
+            font-weight: 1 1000;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        nav {
+            display: flex;
+            justify-content:space-between;
+        }
+
+        @media (max-width:600px) {
+            .welcome-font {
+                font-size:28px;
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            gap:15px;
+        }
+
+        .nav-links a {
+            opacity:0.5;
+            text-decoration:none;
+        }
+
+        .nav-links a:link {
+            opacity:0.5;
+        }
+
+        .nav-links a:hover {
+            opacity:0.75;
+        }
+
+        .nav-links a:visited {
+            opacity:0.5;
+        }
+        
+        .nav-brand {
+            font-weight:500;
+            margin-right:15px;
+        }
+        
+        .nav-path {
+            margin: 15px 0px 0px 0px;
+            opacity: 0.75;
+            font-size:12px;
+
+        }
+
+        .welcome-font {
+            margin-top:15px;
+            margin-bottom:10px;
+            font-size:36px;
+            font-weight:500;
+            letter-spacing:-0.01em;
+            line-height:1.3;
+        }
+
+        @media (max-width: 600px) {
+        .welcome-font {
+            font-size:32px;
+        }
+        }
+
+        .entry-text {
+            font-size:16px;
+            letter-spacing:-0.01em;
+            margin:10px 0px 10px 0px;
+            line-height:1.5;
+        }
+
+        .last-entry-text {
+            font-size:16px;
+            letter-spacing:-0.01em;
+            margin:20px 0px 10px 0px;
+            line-height:1.5;
+        }
+
+        .entry-heading {
+            display:block;
+            font-size:28px;
+            font-weight:500;
+            letter-spacing:-0.01em;
+            margin:15px 0px 7.5px 0px;
+            line-height:1.5;
+        }
+
+        a.entry-heading:link,
+        a.entry-heading:visited {
+            color:inherit;
+            opacity:1;
+            text-decoration:none;
+        }
+
+        a.entry-heading:hover {
+            opacity:0.75;
+        }
+
+        .entry-subheading {
+            display:block;
+            font-size:21px;
+            font-weight:500;
+            letter-spacing:-0.01em;
+            margin:17.5px 0px 7.5px 0px;
+            line-height:1.5;  
+        }
+
+        .entry-subheading-main {
+            display:block;
+            font-size:21px;
+            font-weight:500;
+            letter-spacing:-0.01em;
+            margin:10px 0px 7.5px 0px;
+            line-height:1.5;  
+        }
+
+        .post-metadata {
+            font-size:14px;
+            opacity:0.67;
+            letter-spacing:0.01em;
+        }
+
+        @media (max-width: 600px) {
+            .entry-heading {
+                line-height: 1.3;
+            }
+
+            .post-metadata {
+                font-size: 12px;
+            }
+        }
+
+        a:link {
+            color:inherit;
+            opacity:0.83;
+        }
+
+        a:hover {
+            color:inherit;
+            opacity:0.67;
+        }
+
+        a:visited {
+            color:inherit;
+            opacity:0.5;
+        }
+
+        footer {
+            font-size:10px;
+            letter-spacing:0.01em;
+            opacity:0.5;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body class="page-framed page-framed-wallpaper">
+    <div id="page-scroll">
+    <header>
+    {% include site-header.html %}
+        <div>
+            <p class="nav-path"><a href="/">Home</a> &#8250; <a href="/blog">Blog</a> &#8250; I messed up</p>
+        </div>
+    </header>
+    <div>
+        <p class="welcome-font">Let's talk about vibe coding</p>
+        <p class="post-metadata" data-utc="2026-12-23T07:48Z">December 23, 2026 • 07:48 UTC</p>
+        <p class="entry-text">Back in June, for my <a href="/on-ai-and-vibe-coding">first ever entry</a> (before my blog even existed), I wrote about the concept of vibe coding, where I stand on it, and how it's incorporated into my workflow. That was nearly six months ago, and times have changed significantly since then, so I thought it would be good to revisit this topic.</p>
+        <p class="entry-text">I've wanted to revisit this topic since not long after I wrote about it. Recently, however, there's been some controversy within the weather community about AI coding tools, so I especially want to make myself clear.</p>
+        <p class="entry-text">I'm no programming professional, but I am very deliberate when it comes to how AI ties in to what I make. In the early days, I relied on Claude (Sonnet 4.6), but after Anthropic throttled limits for free users, I gave in to everyone raving about Codex. And I loved it from the start. The first thing I noticed was how direct it is. Most of the time, even now, it starts off replies with words like "Done," with nothing more. Claude, by comparison, has this hesitance in its virtual voice.</p>
+        <p class="entry-text">But enough about what I specifically use. AI, as a whole, only programs code into my site projects. I consider myself pro-AI, but there are areas where I put a hard hit on the brakes. Take generative AI, particularly with images and video. My opinion hasn't changed much since June. This is what I said then, and it sticks today: "I know many people who are anti-AI in every way, whether it's for coding, writing, image or video generation, etc. And in some ways, I am too. Like we don't need our feeds filled with sloppily generated content of characters entirely created by AI."</p>
+        <p class="entry-text">That past version of me is still right. We would be much better off without these strange characters. Their main audience is little kids, for the most part. And that's depressing to think about, as someone who has been terminally online for over half of their life. There are plenty of things our kids can go do that are better for their health, and for a lot of us, probably more entertaining. But instead, they choose to gradually become more brain-rotted.</p>
+        <p class="entry-text">I also said in June that "I do support AI if it's used wisely." In hindsight, perhaps a more accurate word is "appropriately." Anyway, the truth is that most of us don't know how to make our web dreams come true. And that's where AI comes in. With the mountain of tools available, from OpenAI's Codex, to Anthropic's Claude Code, to Google's Antigravity, among others, we can tell a robot in a few sentences what we want in a site and it produces that. It's that simple—for most people.</p>
+        <p class="entry-text">But not me. I consider myself part of a minority, in which because I'm so involved. Rather than just asking a couple questions, I work alongside Codex (my tool of choice) to pitch new features, report bugs I find in what it produces, and ask questions on what things are (for exmaple, I asked it the difference between JavaScript and JSON files). And about those bugs, I can be very persistent; I have a "I want this fixed, soon" attitude. Last night, in preparation for my newest round of site updates, I asked Codex to add an animation when collapsing and expanding where a file is used (if it's in enough places). After a few backs and forth, we got that implemented, but then I wanted an rotation animation of the dropdown triangle. After it added that in, I noticed it was cutting into the spot where the small file preview goes, so I flagged that. And again, after a few backs and forth (including multiple screen recordings), it fixed the bug. Amazing.</p>
+        <p class="entry-text">My need to address this topic also centers on how directly involved AI is. Put simply, it just writes code (and sometimes comments within that code). It also, when applicable, writes text, but I always rewrite it. Not because the AI is wrong (I remember in the early days feeling pressured to go with what it wrote) in what it's about, but it being morally wrong to include AI-written text. I find it cringe.</p>
+        <p class="entry-text">Almost since the beginning of my site, there has been a disclaimer that AI is involved in the programming portion. It constantly changed in the early days, but the point has remained the same: AI helps me makes this site, because I'm not a know-it-all. I'm just someone who knows a bit of HTML and CSS.</p>
+        <p class="entry-text">Another point I'll bring up is AI helping you how to code. I find it to be an advantage of being so involved like I am. You have such a close view and tight grip on everything going on that it just makes you want to learn. I'll go as far as to say that the assistants I've used (particularly Codex, since I have the most exposure to it) has expanded my skill slightly. It's not much, but anything helps. The thing I can remember the most is flexbox containers. I originally pitched this idea for new project releases, with a product graphic on the left side, and on the right (from top to bottom), the name plus version, and a link to what's new. Most recently, before I shelved it in favor of a more modern solution, what was inside the "Featured project" section on my site homepage, which has actually always been Apple beta timelines (I want to change that soon, haha). Graphic on left, and on right (from top to bottom), a name, description, and links to said project and its release notes.</p>
+        <p class="entry-text">I was skimming over this draft in my browser and realized I should add something before publishing. AI has almost zero call when it comes to design. All of those ideas are pitched by me, though sometimes I can't get the right words together to tell what I want.</p>
+        <p class="entry-text">If this post feels like it has no structure, don't worry, I feel that too. But that's the nature of this blog. I'm not really supposed to be holding myself to a standard. But anyway, I hope you enjoyed reading.</p>
+    </div>
+{% include site-footer.html %}
+<script>
+    document.querySelectorAll('[data-utc]').forEach(el => {
+    const date = new Date(el.dataset.utc);
+    el.textContent = "" + date.toLocaleString(undefined, {
+        year: 'numeric', month: 'long', day: 'numeric',
+        hour: 'numeric', minute: '2-digit',
+        timeZoneName: 'short'
+    });
+});
+</script>
+    </div>
+</body>
