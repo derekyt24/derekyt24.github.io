@@ -108,6 +108,20 @@
             -webkit-backdrop-filter: blur(5px);
         }
 
+        .post-frame-new {
+            background-color: rgba(0,0,0,0.33);
+            margin: 12.5px 0 12.5px;
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }        
+
+        .post-04 {
+            background: url('https://derekyt.dev/assets/blog/04-bg.png')
+                center / 100% 100% no-repeat;
+        }        
+
         .post-details {
             display: flex;
             max-height: 200px;
@@ -199,32 +213,38 @@
     </div>
     <h1 class="welcome-font">Blog</h1>
     <p class="subhead">Occasionally, I'll write a post about something. I'm not expected to set any standards with them; the main goal is for me to express my thoughts and feelings.</p>
+    <div class="post-frame-new post-04" hidden>
+        <div class="post-details">
+            <div>
+                <p class="post-title">Site updates: Dec 28, 2026 &#8250;</p>
+                <p class="post-metadata" data-utc="2026-12-28T19:00Z">December 28, 2026 • 11:00 AM PST</p>
+            </div>
+        </div>
+    </div>      
     <div class="post-frame">
         <div class="post-details">
-            <img src="https://derekyt.dev/assets/blog/03-preview.png">
+            <img src="/assets/blog/03-preview.png" alt="">
             <div>
                 <p class="post-title"><a style="text-decoration: none;" href="/blog/03">Let's talk about vibe coding &#8250;</a></p>
-                <p class="post-metadata" data-utc="2026-12-23T07:48Z">December 23, 2026 • 07:48 UTC</p>
+                <p class="post-metadata" data-utc="2026-12-23T07:48:00Z">December 22, 2026 • 11:48 PM PST</p>
             </div>
         </div>
-    </div>    
-
+    </div>
     <div class="post-frame">
         <div class="post-details">
-            <img src="https://derekyt.dev/assets/blog/02-preview.png">
+            <img src="/assets/blog/02-preview.png" alt="">
             <div>
                 <p class="post-title"><a style="text-decoration: none;" href="/blog/02">Site updates: Dec 21, 2026 &#8250;</a></p>
-                <p class="post-metadata" data-utc="2026-12-22T07:45Z">December 22, 2026 • 07:45 UTC</p>
+                <p class="post-metadata" data-utc="2026-12-22T07:45:00Z">December 21, 2026 • 11:45 PM PST</p>
             </div>
         </div>
-    </div>    
-    
+    </div>
     <div class="post-frame">
         <div class="post-details">
-            <img src="https://beta.derekyt.dev/assets/blog/01-preview.png">
+            <img src="/assets/blog/01-preview.png" alt="">
             <div>
                 <p class="post-title"><a style="text-decoration: none;" href="/blog/01">Introducing the DerekYT blog &#8250;</a></p>
-                <p class="post-metadata" data-utc="2026-12-04T17:00Z">Dec 4, 2026 • 17:00 UTC</p>
+                <p class="post-metadata" data-utc="2026-12-04T17:00:00Z">December 4, 2026 • 9:00 AM PST</p>
             </div>
         </div>
     </div>
@@ -257,7 +277,7 @@
         year: 'numeric', month: 'short', day: 'numeric',
         hour: 'numeric', minute: '2-digit',
         timeZoneName: 'short'
-    });
+    }) + (el.dataset.draft === 'true' ? ' (Draft)' : '');
 });
 </script>
 </body>

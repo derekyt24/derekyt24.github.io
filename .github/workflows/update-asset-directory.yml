@@ -27,13 +27,15 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Generate folder and file manifest
         run: python3 scripts/generate_asset_directory.py
 
       - name: Commit generated manifest when it changes
         run: |
-          if git diff --quiet -- _includes/generated-asset-manifest.html; then
+          if git diff --quiet -- _includes/generated-asset-manifest.html && [ -z "$(git ls-files --others --exclude-standard -- _includes/generated-asset-manifest.html)" ]; then
             echo "Asset directory is already up to date."
             exit 0
           fi
@@ -41,5 +43,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add _includes/generated-asset-manifest.html
-          git commit -m "Update asset directory manifest"
+          git commit -m "Update generated site metadata"
           git push origin "HEAD:${GITHUB_REF_NAME}"

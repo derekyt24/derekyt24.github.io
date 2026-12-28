@@ -210,7 +210,7 @@
     </header>
     <div>
         <p class="welcome-font">Introducing the DerekYT blog</p>
-        <p class="post-metadata" data-utc="2026-12-04T17:00Z">December 4, 2026 • 17:00 UTC</p>
+        <p class="post-metadata" data-utc="2026-12-04T17:00:00Z">December 4, 2026 • 9:00 AM PST</p>
         <p class="entry-text">I've hinted at this a few times over the last few months, but now it's happening. I'm launching a blog.</p>
         <p class="entry-heading">Wait, what's happening?</p>
         <p class="entry-text">If you're like me who enjoys looking around for secrets, then you might have seen bits and pieces of this coming together. The most obvious hint is a "Blog" link in the navigation bar of my site, but in the beginning, it lead to a broken page, and for weeks after, it was a construction zone. But as of late, I started work on it again, and got enough done that I can finally launch this.</p>
@@ -230,7 +230,7 @@
         year: 'numeric', month: 'long', day: 'numeric',
         hour: 'numeric', minute: '2-digit',
         timeZoneName: 'short'
-    });
+    }) + (el.dataset.draft === 'true' ? ' (Draft)' : '');
 });
 </script>
     </div>

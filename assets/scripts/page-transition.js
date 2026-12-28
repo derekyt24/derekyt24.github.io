@@ -1,6 +1,8 @@
 /* Keep the desktop wallpaper on an element instead of the canvas, so it can
    participate in the page opacity animation. */
 const transitionBody = document.body;
+const originalTransitionBackgroundImage = transitionBody.style.getPropertyValue('background-image');
+const originalTransitionBackgroundPriority = transitionBody.style.getPropertyPriority('background-image');
 const transitionStyle = window.getComputedStyle(transitionBody);
 const movedDesktopWallpaper = window.matchMedia('(min-width: 601px)').matches
     && transitionStyle.backgroundImage !== 'none';
@@ -11,6 +13,26 @@ if (movedDesktopWallpaper) {
     }
     transitionBody.style.setProperty('background-image', 'none');
 }
+
+function syncDesktopWallpaper() {
+    if (!movedDesktopWallpaper) return;
+    if (originalTransitionBackgroundImage) {
+        transitionBody.style.setProperty('background-image', originalTransitionBackgroundImage, originalTransitionBackgroundPriority);
+    } else {
+        transitionBody.style.removeProperty('background-image');
+    }
+    const style = window.getComputedStyle(transitionBody);
+    for (const property of ['background-image', 'background-position', 'background-size', 'background-repeat', 'background-attachment']) {
+        transitionBody.style.setProperty(`--page-transition-${property}`, style.getPropertyValue(property));
+    }
+    transitionBody.style.setProperty('background-image', 'none');
+}
+
+window.addEventListener('site-appearance-change', syncDesktopWallpaper);
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => {
+    syncDesktopWallpaper();
+    window.dispatchEvent(new Event('resize'));
+});
 
 /* Let the browser paint the hidden state before revealing the page. */
 function revealPage() {

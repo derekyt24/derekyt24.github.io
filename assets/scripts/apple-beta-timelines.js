@@ -1698,11 +1698,12 @@
                                     className: "release-trio-tight"
                                 },
                                 { 
-                                    pair: [
+                                    trio: [
                                         { date: "iOS 18.7.11", note: "Final build: Oct 26, 2026" },
                                         { date: "iOS 18.7.12", note: "Final build: Nov 9, 2026" },
+                                        { date: "iOS 18.7.13", note: "Final build: Dec 21, 2026" },
                                     ],
-                                    className: "release-pair-tight"
+                                    className: "release-trio-tight"
                                 },
                             ]
                         }
@@ -1944,6 +1945,15 @@
                                     ],
                                     className: "release-pair-builds"
                                 },
+                            ],
+                            supplemental: [
+                                { name: "iOS 27.3.1", date: "Dec 21, 2026" },
+                            ]
+                        },
+                        "27-4": {
+                            label: "iOS 27.4",
+                            releases: [
+                                { name: "iOS 27.4 beta 1", date: "Dec 15, 2026", note: "build 2: Dec 22, 2026", spanTwo: true },
                             ]
                         }
                     };
@@ -3105,34 +3115,35 @@
                             label: "iOS 17.7.x",
                             releases: [
                                 {
-                                    trio: [
+                                    quad: [
                                         { date: "iPadOS 17.7", note: "RC build: Sep 9, 2024\nFinal build: Sep 16, 2024" },
                                         { date: "iPadOS 17.7.1", note: "RC build: Oct 21, 2024\nFinal build: Oct 28, 2024" },
                                         { date: "iPadOS 17.7.2", note: "Final build: Nov 19, 2024" },
+                                        { date: "iPadOS 17.7.3", note: "RC build: Dec 5, 2024\nFinal build: Dec 11, 2024" },
                                     ],
-                                    className: "release-trio-tight"
+                                    className: "release-quad-tight"
                                 },
                                 {
                                     trio: [
-                                        { date: "iPadOS 17.7.3", note: "RC build: Dec 5, 2024\nFinal build: Dec 11, 2024" },
                                         { date: "iPadOS 17.7.4", note: "RC build: Jan 21, 2025\nFinal build: Jan 27, 2025" },
                                         { date: "iPadOS 17.7.5", note: "Final build: Feb 10, 2025" },
+                                        { date: "iPadOS 17.7.6", note: "RC build: Mar 24, 2025\nFinal build: Mar 31, 2025" },
                                     ],
                                     className: "release-trio-tight"
                                 },
                                 {
                                     trio: [
-                                        { date: "iPadOS 17.7.6", note: "RC build: Mar 24, 2025\nFinal build: Mar 31, 2025" },
                                         { date: "iPadOS 17.7.7", note: "RC build: May 6, 2025\nFinal build: May 12, 2025" },
                                         { date: "iPadOS 17.7.8", note: "Final build: May 19, 2025" },
+                                        { date: "iPadOS 17.7.9", note: "RC build: Jul 21, 2025\nFinal build: Jul 29, 2025" },
                                     ],
                                     className: "release-trio-tight"
                                 },
                                 {
                                     trio: [
-                                        { date: "iPadOS 17.7.9", note: "RC build: Jul 21, 2025\nFinal build: Jul 29, 2025" },
                                         { date: "iPadOS 17.7.10", note: "Final build: Aug 20, 2025" },
                                         { date: "iPadOS 17.7.11", note: "Final build: May 11, 2026" },
+                                        { date: "iPadOS 17.7.12", note: "Final build: Dec 21, 2026" },
                                     ],
                                     className: "release-trio-tight"
                                 },
@@ -3320,11 +3331,12 @@
                                     className: "release-trio-tight"
                                 },
                                 {
-                                    pair: [
+                                    trio: [
                                         { date: "iPadOS 18.7.11", note: "Final build: Oct 26, 2026" },
                                         { date: "iPadOS 18.7.12", note: "Final build: Nov 9, 2026" },
+                                        { date: "iPadOS 18.7.13", note: "Final build: Dec 21, 2026" },
                                     ],
-                                    className: "release-pair-tight"
+                                    className: "release-trio-tight"
                                 },
                             ]
                         }
@@ -3493,7 +3505,7 @@
                                 {
                                     pair: [
                                         { date: "iPadOS 26.7.3", note: "Final build: Nov 9, 2026" },
-                                        { date: "iPadOS 26.7.4", note: "Final build: Dec 14, 2026" },
+                                        { date: "iPadOS 26.7.4", note: "RC build: Dec 7, 2026\nFinal build: Dec 14, 2026" },
                                     ],
                                     className: "release-pair-tight"
                                 },
@@ -3559,8 +3571,17 @@
                                     ],
                                     className: "release-pair-builds"
                                 },                                
+                            ],
+                            supplemental: [
+                                { name: "iPadOS 27.3.1", date: "Dec 21, 2026" },
                             ]
-                        }
+                        },
+                        "27-4": {
+                            label: "iPadOS 27.4",
+                            releases: [
+                                { name: "iPadOS 27.4 beta 1", date: "Dec 15, 2026", note: "build 2: Dec 22, 2026", spanTwo: true },
+                            ]
+                        }                        
                     };
             initializeTimelinePage(timelines);
         },
@@ -5596,39 +5617,30 @@
                             footnote: "1: macOS 14.8.7 RC build 1 continues macOS 14.8.6 RC build 2.",
                             releases: [
                                 {
-                                    pair: [
+                                    quad: [
                                         { date: "macOS 14.8", note: "RC build 1: Aug 5, 2025\nRC build 2: Aug 11, 2025\nRC build 3: Aug 18, 2025\nRC build 4: Aug 25, 2025\nRC build 5: Sep 2, 2025\nRC build 6: Sep 9, 2025\nFinal build: Sep 15, 2025" },
                                         { date: "macOS 14.8.1", note: "RC build: Sep 22, 2025\nFinal build: Sep 29, 2025" },
-                                    ],
-                                    className: "release-pair-compact"
-                                },
-                                {
-                                    pair: [
                                         { date: "macOS 14.8.2", note: "RC build 1: Oct 6, 2025\nRC build 2: Oct 13, 2025\nRC build 3: Oct 20, 2025\nRC build 4: Oct 28, 2025\nFinal build: Nov 3, 2025" },
-                                        { date: "macOS 14.8.3", note: "RC build 1: Nov 6, 2025\nRC build 2: Nov 12, 2025\nRC build 3: Nov 17, 2025\nRC build 4: Dec 3, 2025\nFinal build: Dec 12, 2025" },
+                                        { date: "macOS 14.8.3", note: "RC build 1: Nov 6, 2025\nRC build 2: Nov 12, 2025\nRC build 3: Nov 17, 2025\nRC build 4: Dec 3, 2025\nFinal build: Dec 12, 2025" },                                        
                                     ],
-                                    className: "release-pair-compact"
+                                    className: "release-quad-tight"
                                 },
                                 {
-                                    pair: [
+                                    quad: [
                                         { date: "macOS 14.8.4", note: "RC build 1: Dec 15, 2025\nRC build 2: Jan 12, 2026\nRC build 3: Jan 26, 2026\nRC build 4: Feb 4, 2026\nFinal build: Feb 11, 2026" },
                                         { date: "macOS 14.8.5", note: "RC build 1: Feb 16, 2026\nRC build 2: Feb 23, 2026\nRC build 3: Mar 2, 2026\nRC build 4: Mar 9, 2026\nRC build 5: Mar 18, 2026\nFinal build: Mar 24, 2026" },
-                                    ],
-                                    className: "release-pair-compact"
-                                },
-                                {
-                                    pair: [
                                         { date: "macOS 14.8.6", note: "RC build 1: Mar 30, 2026\nRC build 2: Apr 13, 2026" },
-                                        { date: "macOS 14.8.7", note: "RC build 1&#185;: Apr 20, 2026\nRC build 2: Apr 27, 2026\nRC build 3: May 4, 2026\nFinal build: May 11, 2026" },
+                                        { date: "macOS 14.8.7", note: "RC build 1&#185;: Apr 20, 2026\nRC build 2: Apr 27, 2026\nRC build 3: May 4, 2026\nFinal build: May 11, 2026" },                                        
                                     ],
-                                    className: "release-pair-compact"
+                                    className: "release-quad-tight"
                                 },
                                 {
-                                    pair: [
+                                    trio: [
                                         { date: "macOS 14.8.8", note: "RC build 1: May 26, 2026\nRC build 2: Jun 15, 2026\nRC build 3: Jun 29, 2026\nRC build 4: Jul 6, 2026\nRC build 5: Jul 13, 2026\nRC build 6: Jul 20, 2026\nRC build 7: Jul 24, 2026\nFinal build: Jul 27, 2026" },
                                         { date: "macOS 14.8.9", note: "Final build: Aug 6, 2026" },
+                                        { date: "macOS 14.8.10", note: "Final build: Dec 21, 2026" },
                                     ],
-                                    className: "release-pair-compact"
+                                    className: "release-trio-tight"
                                 },
                             ]
                         },
@@ -5832,19 +5844,21 @@
                             gridMaxWidth: "950px",
                             releases: [
                                 {
-                                    trio: [
+                                    quad: [
                                         { date: "macOS 15.8", note: "RC build 1: Aug 17, 2026\nRC build 2: Aug 24, 2026\nRC build 3: Aug 31, 2026\nRC build 4: Sep 9, 2026\nFinal build: Sep 14, 2026" },
                                         { date: "macOS 15.8.1", note: "RC build 1: Sep 16, 2026\nRC build 2: Sep 21, 2026\nFinal build: Sep 28, 2026" },
                                         { date: "macOS 15.8.2", note: "RC build 1: Oct 6, 2026\nRC build 2: Oct 13, 2026\nRC build 3: Oct 19, 2026\nFinal build: Oct 26, 2026" },
+                                        { date: "macOS 15.8.3", note: "RC build 1: Nov 3, 2026\nFinal build: Nov 9, 2026" },
                                     ],
-                                    className: "release-trio-tight"
+                                    className: "release-quad-tight"
                                 },
                                 {
-                                    pair: [
-                                        { date: "macOS 15.8.3", note: "RC build 1: Nov 3, 2026\nFinal build: Nov 9, 2026" },
+                                    trio: [
                                         { date: "macOS 15.8.4", note: "RC build 1: Nov 16, 2026\nRC build 2: Nov 30, 2026\nRC build 3: Dec 7, 2026\nFinal build: Dec 14, 2026" },
+                                        { date: "macOS 15.8.5", note: "beta 1: Dec 15, 2026\nFinal build: Dec 21, 2026" },
+                                        { date: "macOS 15.8.6", note: "beta 1: Dec 22, 2026" },
                                     ],
-                                    className: "release-pair-tight"
+                                    className: "release-trio-tight"
                                 }
                             ],
                         }
@@ -6007,19 +6021,21 @@
                             label: "macOS 26.7.x",
                             releases: [
                                 {
-                                    trio: [
+                                    quad: [
                                         { date: "macOS 26.7", note: "RC build 1: Aug 17, 2026\nRC build 2: Aug 24, 2026\nRC build 3: Aug 31, 2026\nRC build 4: Sep 9, 2026\nFinal build: Sep 14, 2026" },
                                         { date: "macOS 26.7.1", note: "RC build 1: Sep 16, 2026\nRC build 2: Sep 21, 2026\nFinal build: Sep 28, 2026" },
                                         { date: "macOS 26.7.2", note: "RC build 1: Oct 6, 2026\nRC build 2: Oct 13, 2026\nRC build 3: Oct 19, 2026\nFinal build: Oct 26, 2026" },
+                                        { date: "macOS 26.7.3", note: "RC build 1: Nov 3, 2026\nFinal build: Nov 9, 2026" },
                                     ],
-                                    className: "release-trio-tight"
+                                    className: "release-quad-tight"
                                 },
                                 {
-                                    pair: [
-                                        { date: "macOS 26.7.3", note: "RC build 1: Nov 3, 2026\nFinal build: Nov 9, 2026" },
+                                    trio: [
                                         { date: "macOS 26.7.4", note: "RC build 1: Nov 16, 2026\nRC build 2: Nov 30, 2026\nRC build 3: Dec 7, 2026\nFinal build: Dec 14, 2026" },
+                                        { date: "macOS 26.7.5", note: "beta 1: Dec 15, 2026\nFinal build: Dec 21, 2026" },
+                                        { date: "macOS 26.7.6", note: "beta 1: Dec 22, 2026" },
                                     ],
-                                    className: "release-pair-tight"
+                                    className: "release-trio-tight"
                                 }
                             ],
                         },
@@ -6082,9 +6098,18 @@
                                         { name: "macOS 27.3 final build", date: "Dec 14, 2026" },
                                     ],
                                     className: "release-pair-builds"
-                                },                                
+                                },                               
+                            ],
+                            supplemental: [
+                                { name: "macOS 27.3.1", date: "Dec 21, 2026" },
+                            ],
+                        },
+                        "27-4": {
+                            label: "macOS 27.4",
+                            releases: [
+                                { name: "macOS 27.4 beta 1", date: "Dec 15, 2026", note: "build 2: Dec 22, 2026", spanTwo: true },
                             ]
-                        }
+                        }                       
                     };
             initializeTimelinePage(timelines);
         },
@@ -8368,8 +8393,17 @@
                                     ],
                                     className: "release-pair-builds"
                                 },                                
+                            ],
+                            supplemental: [
+                                { name: "tvOS 27.3.1", date: "Dec 21, 2026" },
                             ]
-                        }
+                        },
+                        "27-4": {
+                            label: "tvOS 27.4",
+                            releases: [
+                                { name: "tvOS 27.4 beta 1", date: "Dec 15, 2026", note: "build 2: Dec 22, 2026", spanTwo: true },
+                            ]
+                        }                        
                     };
             initializeTimelinePage(timelines);
         },
@@ -8827,8 +8861,17 @@
                                     ],
                                     className: "release-pair-builds"
                                 },                                
+                            ],
+                            supplemental: [
+                                { name: "visionOS 27.3.1", date: "December 21, 2026" },
                             ]
-                        }
+                        },
+                        "27-4": {
+                            label: "visionOS 27.4",
+                            releases: [
+                                { name: "visionOS 27.4 beta 1", date: "December 15, 2026", note: "build 2: December 22, 2026", spanTwo: true },
+                            ]
+                        }                        
                     };
             initializeTimelinePage(timelines);
         },
@@ -9305,7 +9348,13 @@
                                 },
                             ],
                             supplemental: [
-                                { name: "watchOS 26.6.1", date: "Nov 9, 2026" },
+                                {
+                                    pair: [
+                                        { name: "watchOS 26.6.1", date: "Nov 9, 2026" },
+                                        { name: "watchOS 26.6.2", date: "Dec 21, 2026" },
+                                    ],
+                                    className: "release-pair-tight"
+                                }
                             ]
                         },
                     };
@@ -9365,8 +9414,17 @@
                                     ],
                                     className: "release-pair-builds"
                                 },                                
+                            ],
+                            supplemental: [
+                                { name: "watchOS 27.3.1", date: "Dec 21, 2026" },
                             ]
-                        }
+                        },
+                        "27-4": {
+                            label: "watchOS 27.4",
+                            releases: [
+                                { name: "watchOS 27.4 beta 1", date: "Dec 15, 2026", note: "build 2: Dec 22, 2026", spanTwo: true },
+                            ]
+                        }                        
                     };
             initializeTimelinePage(timelines);
         },

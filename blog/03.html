@@ -209,12 +209,12 @@
     <header>
     {% include site-header.html %}
         <div>
-            <p class="nav-path"><a href="/">Home</a> &#8250; <a href="/blog">Blog</a> &#8250; I messed up</p>
+            <p class="nav-path"><a href="/">Home</a> &#8250; <a href="/blog">Blog</a> &#8250; Let's talk about vibe coding</p>
         </div>
     </header>
     <div>
         <p class="welcome-font">Let's talk about vibe coding</p>
-        <p class="post-metadata" data-utc="2026-12-23T07:48Z">December 23, 2026 • 07:48 UTC</p>
+        <p class="post-metadata" data-utc="2026-12-23T07:48:00Z">December 22, 2026 • 11:48 PM PST</p>
         <p class="entry-text">Back in June, for my <a href="/on-ai-and-vibe-coding">first ever entry</a> (before my blog even existed), I wrote about the concept of vibe coding, where I stand on it, and how it's incorporated into my workflow. That was nearly six months ago, and times have changed significantly since then, so I thought it would be good to revisit this topic.</p>
         <p class="entry-text">I've wanted to revisit this topic since not long after I wrote about it. Recently, however, there's been some controversy within the weather community about AI coding tools, so I especially want to make myself clear.</p>
         <p class="entry-text">I'm no programming professional, but I am very deliberate when it comes to how AI ties in to what I make. In the early days, I relied on Claude (Sonnet 4.6), but after Anthropic throttled limits for free users, I gave in to everyone raving about Codex. And I loved it from the start. The first thing I noticed was how direct it is. Most of the time, even now, it starts off replies with words like "Done," with nothing more. Claude, by comparison, has this hesitance in its virtual voice.</p>
@@ -236,7 +236,7 @@
         year: 'numeric', month: 'long', day: 'numeric',
         hour: 'numeric', minute: '2-digit',
         timeZoneName: 'short'
-    });
+    }) + (el.dataset.draft === 'true' ? ' (Draft)' : '');
 });
 </script>
     </div>
