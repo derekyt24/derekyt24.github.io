@@ -21,6 +21,9 @@
     root.id = 'local-developer-toolbar';
     root.innerHTML = `<style>
       #local-developer-toolbar { position:fixed; bottom:16px; right:16px; z-index:2147483646; font:14px/1.4 system-ui,sans-serif; color:#172331; }
+      @media (max-width:600px) {
+        html.ios26-safari body.page-framed #local-developer-toolbar { right:calc(27px + env(safe-area-inset-right, 0px)); bottom:calc(22px + env(safe-area-inset-bottom, 0px)); }
+      }
       #local-developer-toolbar button, #local-developer-toolbar a { font:inherit; cursor:pointer; }
       #local-developer-toolbar .dev-toggle { border:0; border-radius:999px; width:44px; height:44px; display:grid; place-items:center; padding:0; background:#263a50; color:white; box-shadow:0 4px 16px #0005; }
       #local-developer-toolbar .dev-toggle svg { width:22px; height:22px; }
@@ -72,8 +75,8 @@
       <p class="dev-status" role="status" aria-live="polite"></p>
       <section class="dev-about" aria-labelledby="dev-about-title">
         <strong id="dev-about-title">About</strong>
-        <p>derekyt.dev · Version 2.0 (internal) (20A9i)</p>
-        <p class="dev-about-timeline" hidden>Apple beta timelines · Version 2.1.1 (internal) (21F364i)</p>
+        <p>derekyt.dev · Version 1.1</p>
+        <p class="dev-about-timeline" hidden>Apple beta timelines · Version 2.1.1 (21F364)</p>
       </section>
     </div>
     <div class="dev-backdrop" aria-hidden="true" hidden></div>
