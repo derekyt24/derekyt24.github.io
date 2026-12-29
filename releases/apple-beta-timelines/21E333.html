@@ -1,0 +1,47 @@
+---
+---
+<head>
+    <title>Apple beta timelines version 2.1 &#8211; DerekYT</title>
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <link rel="stylesheet" href="/assets/style-sheets/apple-beta-timelines-releases.css">
+<!-- Font information (start) -->
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<!-- Font information (end) -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <style>
+        body {
+            --page-background:url('https://derekyt.dev/assets/bg-images/apple-beta-timelines/21E333.png');
+        }
+    </style>
+</head>
+<body class="page-framed page-framed-wallpaper">
+    <div id="page-scroll">
+    <header>
+    {% include site-header.html %}
+</header>
+    <div>
+        <p class="welcome-font">What's new in Apple beta timelines version 2.1</p>
+        <p class="changes-class">Added a fade in-out animation when cycling between releases.</p>
+        <p class="changes-class">Added the option to copy links to releases.</p>
+        <p class="changes-class">Added iOS 6, up to version 6.1.3.</p>
+        <p class="changes-class">Added OS X Mountain Lion, up to version 10.8.5.</p>
+        <p class="update-metadata-new" data-utc="2026-12-21T20:21Z">December 21, 2026 • 20:21 UTC</p>
+        <p class="update-metadata">Build number: 21E333</p>
+    </div>
+    <br>
+{% include site-footer.html %}
+<script>
+    document.querySelectorAll('[data-utc]').forEach(el => {
+    const date = new Date(el.dataset.utc);
+    el.textContent = "" + date.toLocaleString(undefined, {
+        year: 'numeric', month: 'long', day: 'numeric',
+        hour: 'numeric', minute: '2-digit',
+        timeZoneName: 'short'
+    });
+});
+</script>
+    </div>
+</body>

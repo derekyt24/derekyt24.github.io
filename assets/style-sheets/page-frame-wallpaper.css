@@ -44,8 +44,7 @@
 
     html.ios26-safari body.page-framed-wallpaper #page-scroll::after {
         z-index: -1;
-        background-image: linear-gradient(var(--page-frame-tint, rgba(0, 0, 0, 0.2)), var(--page-frame-tint, rgba(0, 0, 0, 0.2)));
-        background-color: transparent;
+        background-color: var(--page-frame-tint, rgba(0, 0, 0, 0.2));
     }
 }
 

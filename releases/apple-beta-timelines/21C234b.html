@@ -1,0 +1,61 @@
+---
+---
+<head>
+    <title>Apple beta timelines version 2.1 beta 3 &#8211; DerekYT</title>
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <link rel="stylesheet" href="/assets/style-sheets/apple-beta-timelines-releases.css">
+<!-- Font information (start) -->
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<!-- Font information (end) -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <style>
+        body {
+            --page-background:url('https://derekyt.dev/assets/bg-images/apple-beta-timelines/21C234b.png');
+        }
+    </style>
+</head>
+<body class="page-framed page-framed-wallpaper">
+    <div id="page-scroll">
+    <header>
+    {% include site-header.html %}
+</header>
+    <div>
+        <p class="welcome-font">What's new in Apple beta timelines version 2.1 beta 3</p>
+        <p class="changes-class">Added iOS 6, up to version 6.1.3.</p>
+        <p class="changes-class">Added third betas for OS 27.3.</p>
+        <p class="changes-class">Added second RC's for macOS Sequoia 15.8.4 and Tahoe 26.7.4.</p>
+        <p class="changes-class">Added iOS and iPadOS 15.7.9, mistakenly not added during the 2.0 betas.</p>
+        <p class="changes-class-last">The following versions now use tighter horizontal gaps:</p>
+        <p class="changes-class">iOS 8.1.1-8.1.3;</p>
+        <p class="changes-class">iOS 10.0.1-10.0.2;</p>
+        <p class="changes-class">iOS 12.4.1-12.4.3, 12.4.4-12.4.6, 12.4.7-12.4.9, 12.5-12.5.2, 12.5.3-12.5.5, 12.5.6-12.5.8;</p>
+        <p class="changes-class">iOS and iPadOS 13.1.1-13.1.3;</p>
+        <p class="changes-class">iOS and iPadOS 14.8-14.8.1;</p>
+        <p class="changes-class">iOS and iPadOS 15.7-15.7.2, 15.7.3-15.7.5, 15.7.6-15.7.8, 15.8-15.8.2, 15.8.3-15.8.5, 15.8.6-15.8.8;</p>
+        <p class="changes-class">iOS and iPadOS 16.7-16.7.2, 16.7.3-16.7.5, 16.7.6-16.7.8, 16.7.9-16.7.11, 16.7.12-16.7.14, 16.7.15-16.7.16;</p>
+        <p class="changes-class">iOS 17.7-17.7.2;</p>
+        <p class="changes-class">iPadOS 17.0 (RC + final builds), iPadOS 17.0.1-17.0.3;</p>
+        <p class="changes-class">macOS 15.7-15.7.1, 15.7.2-15.7.3, 15.7.4-15.7.5, 15.7.6-15.7.7- 15.7.8-15.7.9;</p>
+        <p class="changes-class-last">iOS and iPadOS 14.1 (GM + final builds) now use wider horizontal gaps.</p>
+        <p class="changes-class-last">iOS 7.1.1-7.1.2 are now better aligned.</p>
+        <p class="changes-class-last">Ever so slightly increased letter spacing for timeline notes (i.e. iOS 12.1.3, iPadOS 13.1, iPadOS 16.1, etc.)</p>
+        <p class="update-metadata-new" data-utc="2026-12-01T06:09Z">December 1, 2026 • 06:09 UTC</p>
+        <p class="update-metadata">Build number: 21C234b</p>
+    </div>
+    <br>
+{% include site-footer.html %}
+<script>
+    document.querySelectorAll('[data-utc]').forEach(el => {
+    const date = new Date(el.dataset.utc);
+    el.textContent = "" + date.toLocaleString(undefined, {
+        year: 'numeric', month: 'long', day: 'numeric',
+        hour: 'numeric', minute: '2-digit',
+        timeZoneName: 'short'
+    });
+});
+</script>
+    </div>
+</body>
